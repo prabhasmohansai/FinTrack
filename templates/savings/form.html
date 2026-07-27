@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <a href="{{ url_for('savings.index') }}" class="btn btn-outline-secondary btn-sm px-2 py-1"><i class="bi bi-chevron-left"></i> Back</a>
+                    <h3 class="fw-bold mb-0 text-dark">{{ title }}</h3>
+                </div>
+                
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        <label for="goal_name" class="form-label small fw-semibold text-secondary">Goal Name</label>
+                        {{ form.goal_name(class="form-control" + (" is-invalid" if form.goal_name.errors else ""), id="goal_name", placeholder="e.g. Emergency Fund") }}
+                        {% if form.goal_name.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.goal_name.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="target_amount" class="form-label small fw-semibold text-secondary">Target Amount (₹)</label>
+                            {{ form.target_amount(class="form-control" + (" is-invalid" if form.target_amount.errors else ""), id="target_amount", placeholder="e.g. 10000.00") }}
+                            {% if form.target_amount.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.target_amount.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="current_amount" class="form-label small fw-semibold text-secondary">Initial Amount Saved (₹)</label>
+                            {{ form.current_amount(class="form-control" + (" is-invalid" if form.current_amount.errors else ""), id="current_amount", placeholder="e.g. 0.00") }}
+                            {% if form.current_amount.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.current_amount.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="target_date" class="form-label small fw-semibold text-secondary">Target Completion Date (Optional)</label>
+                        {{ form.target_date(class="form-control" + (" is-invalid" if form.target_date.errors else ""), id="target_date", type="date") }}
+                        {% if form.target_date.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.target_date.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary py-2 btn-premium") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

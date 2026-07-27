@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Wealth Management</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* Premium Luxury Design Tokens */
+        :root {
+            --font-primary: 'Outfit', sans-serif;
+            --bg-light: #FFFDF5;
+            
+            /* Gold Color Spectrum */
+            --gold-yellow: #FBBF24;
+            --amber: #F59E0B;
+            --gold-orange: #D97706;
+            --luxury-gold: #EAB308;
+            --bright-gold: #FACC15;
+            --soft-orange: #F97316;
+            --warm-orange: #FDBA74;
+            --light-gold: #FDE68A;
+            
+            /* Slate Accents */
+            --slate-dark: #0f172a;
+            --slate-medium: #1e293b;
+            --slate-light: #475569;
+            
+            /* Glass properties - Luxurious Champagne Gradient */
+            --glass-bg: linear-gradient(145deg, rgba(255, 247, 224, 0.96) 0%, rgba(252, 232, 178, 0.94) 55%, rgba(247, 217, 138, 0.9) 100%);
+            --glass-border: rgba(234, 179, 8, 0.45);
+            --card-shadow: 0 35px 70px -15px rgba(217, 119, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 20px rgba(245, 158, 11, 0.08);
+            --border-glow: 0 0 25px rgba(245, 158, 11, 0.08), 0 0 50px rgba(217, 119, 6, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--slate-dark);
+            font-family: var(--font-primary);
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+            /* Golden vignette around the edges */
+            box-shadow: inset 0 0 100px rgba(245, 158, 11, 0.12);
+        }
+
+        /* 1. Golden Aurora Backdrop Mesh */
+        .aurora-mesh-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFDF5, #FFF8E7, #FEFCE8);
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.55;
+            mix-blend-mode: multiply;
+            transition: transform 0.2s ease-out;
+        }
+
+        .blob-gold {
+            width: 550px;
+            height: 550px;
+            background: var(--light-gold);
+            top: -10%;
+            left: 20%;
+            animation: driftBlob 18s infinite alternate ease-in-out;
+        }
+
+        .blob-amber {
+            width: 480px;
+            height: 480px;
+            background: #fcd34d;
+            bottom: -5%;
+            left: -5%;
+            animation: driftBlob2 16s infinite alternate ease-in-out;
+        }
+
+        .blob-orange {
+            width: 520px;
+            height: 520px;
+            background: #fef08a;
+            top: 25%;
+            right: -5%;
+            animation: driftBlob3 20s infinite alternate ease-in-out;
+        }
+
+        /* Ambient Wave Graphics */
+        .abstract-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            opacity: 0.18;
+            pointer-events: none;
+            background: radial-gradient(circle at 70% 30%, rgba(234, 179, 8, 0.12) 0%, transparent 60%);
+        }
+
+        @keyframes driftBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 60px) scale(1.08); }
+            100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        @keyframes driftBlob2 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, -50px) scale(0.95); }
+            100% { transform: translate(30px, 30px) scale(1.05); }
+        }
+
+        @keyframes driftBlob3 {
+            0% { transform: translate(0, 0) scale(1.02); }
+            50% { transform: translate(60px, -30px) scale(0.92); }
+            100% { transform: translate(-30px, 40px) scale(1.08); }
+        }
+
+        /* 2. Cursor Spotlight Follower */
+        .cursor-spotlight {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            filter: blur(50px);
+            pointer-events: none;
+            position: fixed;
+            z-index: -2;
+            transition: left 0.1s ease-out, top 0.1s ease-out;
+        }
+
+        /* 3. Floating Golden Bubbles & Sparkles Layer (Depth of Field) */
+        .sparkle-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .sparkling-dot {
+            position: absolute;
+            border-radius: 50%;
+            animation: sparkUp 12s infinite linear;
+        }
+
+        @keyframes sparkUp {
+            0% { transform: translateY(110vh) scale(0.7); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.15); opacity: 0; }
+        }
+
+        /* Split Grid Height Controls */
+        .split-grid {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            max-height: 100vh;
+            z-index: 1;
+        }
+
+        /* LEFT SIDE (60%) */
+        .hero-panel {
+            flex: 6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2% 4% 2% 6%;
+            position: relative;
+        }
+
+        /* Ambient Glow Behind Hero Header */
+        .hero-panel::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            top: 20%;
+            left: 5%;
+            background: radial-gradient(circle, rgba(234, 179, 8, 0.08) 0%, transparent 70%);
+            filter: blur(50px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-info-card {
+            max-width: 660px;
+            margin-bottom: 2rem;
+            animation: slideUpFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-title {
+            font-size: 4.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, var(--gold-orange) 0%, var(--luxury-gold) 50%, var(--soft-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.65rem;
+            line-height: 1.5;
+            color: var(--slate-light);
+            font-weight: 500;
+        }
+
+        /* Illustrative dashboard canvas with scaled bounds */
+        .dashboard-canvas {
+            position: relative;
+            width: 100%;
+            height: 365px;
+            animation: slideUpFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        .dashboard-widget {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 24px;
+            /* Ambient Golden Glow Shadow */
+            box-shadow: 0 15px 35px -10px rgba(217, 119, 6, 0.18), 0 0 15px rgba(245, 158, 11, 0.08);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dashboard-widget:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(245, 158, 11, 0.4);
+            box-shadow: 0 25px 45px -12px rgba(217, 119, 6, 0.3), 0 0 25px rgba(245, 158, 11, 0.2);
+        }
+
+        /* Matte Black & Gold VISA Infinite realistic card */
+        .widget-credit-card {
+            width: 380px;
+            height: 225px;
+            left: 0;
+            top: 10px;
+            background: linear-gradient(135deg, #1f1f24 0%, #0d0d10 50%, #151518 100%);
+            border: 1px solid rgba(234, 179, 8, 0.45) !important;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: bounceFloat 6s infinite alternate ease-in-out;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5) !important;
+            z-index: 10;
+        }
+
+        .cc-chip {
+            width: 46px;
+            height: 34px;
+            background: linear-gradient(135deg, #fce38a 0%, #d97706 100%);
+            border-radius: 6px;
+            position: relative;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+            border: 0.5px solid rgba(0,0,0,0.15);
+        }
+        .cc-chip::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: rgba(0,0,0,0.15);
+            top: 16px;
+            left: 0;
+        }
+        .cc-chip::after {
+            content: "";
+            position: absolute;
+            height: 100%;
+            width: 2px;
+            background-color: rgba(0,0,0,0.15);
+            left: 22px;
+            top: 0;
+        }
+
+        .cc-contactless {
+            color: rgba(234, 179, 8, 0.85);
+            font-size: 1.35rem;
+            transform: rotate(90deg);
+            display: inline-block;
+        }
+
+        .cc-number {
+            font-family: monospace;
+            font-size: 1.45rem;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            color: #f3f4f6;
+            text-shadow: 1px 1px 1.5px rgba(0, 0, 0, 0.85), -0.5px -0.5px 0.5px rgba(255, 255, 255, 0.25);
+            margin: 0.75rem 0;
+        }
+
+        .cc-holder {
+            font-family: monospace;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #d1d5db;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.8);
+        }
+
+        .cc-logo {
+            font-family: 'Outfit', sans-serif;
+            font-style: italic;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            color: var(--luxury-gold);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+        }
+
+        .cc-infinite {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            display: block;
+            text-align: right;
+            color: #d1d5db;
+            font-weight: 600;
+            margin-top: -2px;
+        }
+
+        /* Savings goals widget progress */
+        .widget-savings-gauge {
+            width: 230px;
+            height: 230px;
+            right: 0;
+            bottom: 20px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: bounceFloat 7.5s infinite alternate ease-in-out;
+            z-index: 9;
+        }
+
+        .savings-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--amber) 0% 75%, 
+                rgba(0,0,0,0.03) 75% 100%
+            );
+            position: relative;
+            margin-bottom: 0.85rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.02);
+        }
+
+        .savings-circle::after {
+            content: "75%";
+            position: absolute;
+            width: 76px;
+            height: 76px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--slate-dark);
+        }
+
+        .donut-lbl {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--slate-light);
+        }
+
+        /* Category outgoings list widget */
+        .widget-categories {
+            width: 325px;
+            height: 160px;
+            left: 10%;
+            bottom: 0;
+            padding: 1.25rem;
+            animation: bounceFloat 6.5s infinite alternate-reverse ease-in-out;
+            z-index: 11;
+        }
+
+        .cat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.35rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .cat-item:last-child {
+            border-bottom: none;
+        }
+
+        .cat-pill {
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Flying gold coins */
+        .gold-coin {
+            position: absolute;
+            font-size: 1.8rem;
+            color: var(--gold-yellow);
+            filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.45));
+            pointer-events: none;
+            z-index: 12;
+        }
+
+        .coin-a {
+            left: 20%;
+            top: 15px;
+            animation: coinBounce1 5s infinite alternate ease-in-out;
+        }
+        .coin-b {
+            left: 48%;
+            top: 135px;
+            animation: coinBounce2 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes coinBounce1 {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-12px) rotate(15deg); }
+        }
+        @keyframes coinBounce2 {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(15px) rotate(-20deg); }
+        }
+
+        /* Yield chart curve widget */
+        .widget-stats-line {
+            width: 340px;
+            height: 185px;
+            right: 15%;
+            top: 0;
+            padding: 1.25rem;
+            animation: bounceFloat 7s infinite alternate-reverse ease-in-out;
+            z-index: 8;
+        }
+
+        .widget-stats-line svg {
+            height: 95px;
+        }
+
+        @keyframes bounceFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+
+        /* RIGHT PANEL (40%) */
+        .login-panel {
+            flex: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* organic water-drop / liquid glass login card container */
+        .login-card {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            
+            /* Liquid Glass reflective border and organic drop radius */
+            border: 1px solid var(--glass-border) !important;
+            border-radius: 85px 45px 95px 55px / 75px 65px 85px 55px;
+            
+            /* Dual Glow shadow: outer gold drop and inner glossy highlight */
+            box-shadow: var(--card-shadow) !important;
+                
+            padding: 2.75rem 2.5rem; /* Consistently spaced card padding */
+            width: 100%;
+            max-width: 450px;
+            z-index: 10;
+            position: relative;
+            animation: floatGentlyCard 8s infinite alternate ease-in-out;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem; /* Standardized children spacing gaps */
+        }
+
+        @keyframes floatGentlyCard {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .brand-logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .brand-icon {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--gold-orange), var(--luxury-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.2));
+        }
+
+        .brand-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, var(--slate-dark) 40%, var(--slate-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--slate-dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .welcome-desc {
+            font-size: 0.82rem;
+            color: var(--slate-light);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Pill-shaped Floating Label Inputs */
+        .input-group-custom {
+            margin-bottom: 0;
+            position: relative;
+            width: 100%;
+        }
+
+        .input-field-tag {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.45) !important; /* Slightly darker and warmer */
+            color: var(--slate-dark) !important;
+            border: 1.5px solid rgba(251, 191, 36, 0.2) !important;
+            border-radius: 50px !important; /* Rounded pill shapes */
+            padding: 1.5rem 1.25rem 0.5rem 3.25rem !important; /* Spacing for floating label + icon */
+            font-size: 0.92rem !important;
+            outline: none;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+            height: 58px !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .input-field-tag:focus {
+            background-color: rgba(255, 255, 255, 0.75) !important;
+            border-color: var(--amber) !important;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+        }
+
+        /* Shift floating label text to match input icon padding and disable white background */
+        .form-floating > label {
+            padding: 1.15rem 3.25rem !important;
+            color: var(--slate-light);
+            font-size: 0.88rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        .form-floating > label::after {
+            background-color: transparent !important;
+            background: transparent !important;
+            content: none !important; /* Disables the solid block element */
+        }
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            padding: 0.5rem 3.25rem 0 3.25rem !important;
+            transform: scale(0.8) translateY(-0.45rem);
+            color: var(--amber);
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* Dynamically vertical centered icons */
+        .input-icon-decor {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--slate-light);
+            font-size: 1.05rem;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 10;
+        }
+
+        .input-field-tag:focus ~ .input-icon-decor {
+            color: var(--amber);
+        }
+
+        /* Show/Hide password toggler centered dynamically */
+        .password-toggle-btn {
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--slate-light);
+            cursor: pointer;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+            z-index: 10;
+        }
+
+        .password-toggle-btn:hover {
+            color: var(--slate-dark);
+        }
+
+        /* Checkbox & Forgot link */
+        .meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0;
+            font-size: 0.82rem;
+            padding: 0 0.5rem;
+            color: var(--slate-medium) !important;
+            width: 100%;
+        }
+
+        .checkbox-input {
+            background-color: #ffffff;
+            border: 1.5px solid var(--glass-border);
+            border-radius: 5px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            margin-right: 0.4rem;
+            vertical-align: middle;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-input:checked {
+            background-color: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .forgot-password-link {
+            color: var(--gold-orange);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-password-link:hover {
+            color: var(--amber);
+        }
+
+        /* Richer Gradient Submit Button (Gold -> Amber) with sweeping light effect */
+        .btn-login-gradient {
+            background: linear-gradient(90deg, #FFD54F 0%, #FBBF24 35%, #F59E0B 70%, #D97706 100%) !important;
+            background-size: 200% auto;
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.75rem;
+            border-radius: 50px; /* Pill shaped button */
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35) !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            height: 48px;
+        }
+
+        /* Moving Shine Overlay */
+        .btn-login-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: buttonShine 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes buttonShine {
+            0% { left: -75%; }
+            20%, 100% { left: 125%; }
+        }
+
+        .btn-login-gradient:hover {
+            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.45) !important;
+            transform: translateY(-1.5px);
+        }
+
+        .btn-login-gradient:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Social Divider */
+        .social-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--slate-medium);
+            margin: 0.5rem 0;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            width: 100%;
+        }
+
+        .social-divider::before, .social-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1.5px solid rgba(217, 119, 6, 0.15) !important;
+        }
+
+        .social-btn-row {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .social-btn-custom {
+            flex: 1;
+            max-width: 160px; /* Center-aligned and perfectly bounded width */
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            border: 1.5px solid rgba(251, 191, 36, 0.25) !important;
+            border-radius: 50px;
+            color: var(--slate-dark);
+            padding: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02) !important;
+            transition: all 0.25s ease-out !important;
+            text-decoration: none;
+        }
+
+        .social-btn-custom:hover {
+            background-color: rgba(255, 255, 255, 0.8) !important;
+            border-color: rgba(245, 158, 11, 0.6) !important;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Flask validation notifications */
+        .validation-alert {
+            background-color: rgba(239, 68, 68, 0.08);
+            border: 1.5px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border-radius: 12px;
+            padding: 0.65rem 1rem;
+            margin-bottom: 0;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .invalid-feedback-custom {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Animation frames */
+        @keyframes slideUpFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Grid responsive formats */
+        @media (max-width: 1199px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            .dashboard-canvas {
+                height: 300px;
+            }
+            .widget-credit-card { width: 320px; height: 190px; }
+            .widget-stats-line { width: 280px; }
+            .widget-savings-gauge { width: 190px; height: 190px; }
+            .widget-categories { width: 260px; }
+        }
+
+        @media (max-width: 991px) {
+            body {
+                overflow-y: auto;
+                max-height: none;
+                height: auto;
+            }
+            .split-grid {
+                flex-direction: column;
+                height: auto;
+                max-height: none;
+            }
+            .hero-panel {
+                flex: none;
+                padding: 3rem 2rem 1.5rem 2rem;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-info-card {
+                margin-bottom: 1.5rem;
+            }
+            .dashboard-canvas {
+                display: none; /* Hide illustrative canvas on tablet and mobile */
+            }
+            .login-panel {
+                flex: none;
+                padding: 1.5rem;
+                width: 100%;
+            }
+            .login-card {
+                max-width: 440px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-panel {
+                display: none; /* Hide header panel entirely on mobile to prioritize login card */
+            }
+            .login-panel {
+                padding: 1rem;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+            }
+            .login-card {
+                padding: 2rem 1.25rem;
+                border-radius: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Luxurious Golden Aurora Backdrop Mesh -->
+    <div class="aurora-mesh-container">
+        <div class="aurora-blob blob-gold"></div>
+        <div class="aurora-blob blob-amber"></div>
+        <div class="aurora-blob blob-orange"></div>
+    </div>
+    
+    <!-- Ambient waves -->
+    <div class="abstract-wave"></div>
+    
+    <!-- 2. Cursor Spotlight (Follows mouse movement in gold light) -->
+    <div class="cursor-spotlight" id="spotlight"></div>
+    
+    <!-- 3. Floating Sparkling Particles Layer -->
+    <div class="sparkle-layer">
+        <!-- Floating golden bubble particles of various sizes and depths -->
+        <span class="sparkling-dot" style="width: 30px; height: 30px; left: 15%; filter: blur(1.5px); background: linear-gradient(135deg, #FFD54F, #FFC107); opacity: 0.45; animation-delay: 0s; animation-duration: 9s;"></span>
+        <span class="sparkling-dot" style="width: 45px; height: 45px; left: 35%; filter: blur(3px); background: linear-gradient(135deg, #F59E0B, #EAB308); opacity: 0.4; animation-delay: 2s; animation-duration: 12s;"></span>
+        <span class="sparkling-dot" style="width: 25px; height: 25px; left: 55%; background: linear-gradient(135deg, #FFC107, #FBBF24); opacity: 0.5; animation-delay: 1s; animation-duration: 8s;"></span>
+        <span class="sparkling-dot" style="width: 50px; height: 50px; left: 75%; filter: blur(2px); background: linear-gradient(135deg, #EAB308, #D97706); opacity: 0.45; animation-delay: 3s; animation-duration: 14s;"></span>
+        <span class="sparkling-dot" style="width: 20px; height: 20px; left: 90%; background: linear-gradient(135deg, #FBBF24, #FFD54F); opacity: 0.5; animation-delay: 0.5s; animation-duration: 7s;"></span>
+    </div>
+
+    <div class="split-grid">
+        
+        <!-- LEFT PANEL (60%) -->
+        <div class="hero-panel">
+            <div class="hero-info-card">
+                <h1 class="hero-title">Grow Your Wealth Smarter.</h1>
+                <p class="hero-subtitle">
+                    Track expenses, build budgets, monitor savings, and achieve financial freedom with FinTrack.
+                </p>
+            </div>
+            
+            <!-- Dashboard Illustrative Canvas (Bobbing and tiltable via Javascript Parallax) -->
+            <div class="dashboard-canvas">
+                
+                <!-- Bobbing gold coins -->
+                <i class="bi bi-coin gold-coin coin-a"></i>
+                <i class="bi bi-coin gold-coin coin-b"></i>
+
+                <!-- Floating Gold credit card (VISA Infinite matte black design) (40% Larger) -->
+                <div class="dashboard-widget widget-credit-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="cc-chip"></div>
+                        <div class="cc-contactless"><i class="bi bi-wifi"></i></div>
+                    </div>
+                    <div>
+                        <div class="cc-number">•••• •••• •••• 8888</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <div class="cc-holder">XXXXX</div>
+                        </div>
+                        <div class="text-end">
+                            <span class="cc-logo">VISA</span>
+                            <span class="cc-infinite">Infinite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating savings widget circle progress (35% Larger) -->
+                <div class="dashboard-widget widget-savings-gauge">
+                    <div class="savings-circle"></div>
+                    <span class="donut-lbl">Savings Milestones</span>
+                </div>
+
+                <!-- Floating transaction list items (35% Larger) -->
+                <div class="dashboard-widget widget-categories">
+                    <span class="small text-slate-700 fw-bold text-uppercase mb-2 d-block" style="font-size: 0.72rem; letter-spacing: 0.05em;">Monthly Outgoings</span>
+                    <div class="cat-item">
+                        <span>Dining out & Food</span>
+                        <span class="cat-pill bg-warning-subtle text-warning" style="background-color: #fffbeb !important;">₹12,400</span>
+                    </div>
+                    <div class="cat-item">
+                        <span>Rent & Housing</span>
+                        <span class="cat-pill text-success" style="background-color: #f0fdf4 !important;">₹42,000</span>
+                    </div>
+                </div>
+
+                <!-- Floating line chart progress (35% Larger) -->
+                <div class="dashboard-widget widget-stats-line">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small text-slate-700 fw-bold text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.05em;">Investment Yield</span>
+                        <span class="small fw-bold text-warning">+14.2%</span>
+                    </div>
+                    <svg width="100%" height="95" viewBox="0 0 240 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 75 Q 40 80, 75 45 T 150 25 T 235 10" stroke="var(--amber)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        <!-- Gradient area fill below path -->
+                        <path d="M5 75 Q 40 80, 75 45 T 150 25 T 235 10 L 235 95 L 5 95 Z" fill="url(#widgetLineGrad)" opacity="0.08"/>
+                        <circle cx="235" cy="10" r="5" fill="var(--amber)" />
+                        <defs>
+                            <linearGradient id="widgetLineGrad" x1="0" y1="0" x2="0" y2="100%">
+                                <stop offset="0%" stop-color="var(--amber)"/>
+                                <stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL (40%) -->
+        <div class="login-panel">
+            <div class="login-card" id="loginCard">
+                
+                <!-- FinTrack Header logo -->
+                <div class="text-center">
+                    <div class="brand-logo-wrapper">
+                        <i class="bi bi-building-columns brand-icon"></i>
+                        <span class="brand-text">FinTrack</span>
+                    </div>
+                    <h2 class="welcome-title">Welcome Back 👋</h2>
+                    <p class="welcome-desc">Enter your credentials to log in.</p>
+                </div>
+
+                <!-- Flash verification errors display -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="validation-alert" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="" class="d-flex flex-column gap-3 w-100">
+                    {{ form.hidden_tag() }}
+
+                    <!-- Email Input Group with Floating Label inside form-floating -->
+                    <div class="form-floating input-group-custom">
+                        {{ form.email(class="input-field-tag form-control", id="email", placeholder="name@domain.com") }}
+                        <label for="email">Email Address</label>
+                        <span class="input-icon-decor"><i class="bi bi-envelope-open-fill"></i></span>
+                        {% if form.email.errors %}
+                            <span class="invalid-feedback-custom">
+                                {% for error in form.email.errors %}{{ error }}{% endfor %}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Password Input Group with Floating Label inside form-floating -->
+                    <div class="form-floating input-group-custom">
+                        {{ form.password(class="input-field-tag form-control", id="password", placeholder="••••••••") }}
+                        <label for="password">Password</label>
+                        <span class="input-icon-decor"><i class="bi bi-shield-lock-fill"></i></span>
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility()" id="passwordToggler" title="Toggle password string visibility">
+                            <i class="bi bi-eye" id="eyeIcon"></i>
+                        </button>
+                        {% if form.password.errors %}
+                            <span class="invalid-feedback-custom">
+                                {% for error in form.password.errors %}{{ error }}{% endfor %}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Remember / Forgot -->
+                    <div class="meta-row">
+                        <div>
+                            {{ form.remember(class="checkbox-input form-check-input", id="remember") }}
+                            <label class="form-check-label text-secondary" for="remember">Remember Me</label>
+                        </div>
+                        <a href="#" class="forgot-password-link" onclick="alert('Password retrieval is currently unavailable.'); return false;">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button action trigger -->
+                    <div>
+                        {{ form.submit(class="btn-login-gradient", value="Login to Account") }}
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="social-divider">OR CONTINUE WITH</div>
+                
+                <!-- Social Buttons centered perfectly -->
+                <div class="social-btn-row">
+                    <button type="button" class="social-btn-custom" onclick="alert('OAuth social login is disabled.');">
+                        <i class="bi bi-google text-danger"></i> Google
+                    </button>
+                    <button type="button" class="social-btn-custom" onclick="alert('OAuth social login is disabled.');">
+                        <i class="bi bi-github"></i> GitHub
+                    </button>
+                </div>
+
+                <!-- Bottom Signup Link -->
+                <div class="text-center">
+                    <p class="text-secondary small mb-0">Don't have an account? <a href="{{ url_for('auth.register') }}" class="text-decoration-none forgot-password-link">Sign Up</a></p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toggle Password and Mouse Parallax Interactions Script -->
+    <script>
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById("password");
+            const eyeIcon = document.getElementById("eyeIcon");
+            
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                eyeIcon.classList.remove("bi-eye");
+                eyeIcon.classList.add("bi-eye-slash");
+            } else {
+                passwordField.type = "password";
+                eyeIcon.classList.remove("bi-eye-slash");
+                eyeIcon.classList.add("bi-eye");
+            }
+        }
+
+        /* Spotlight Mouse Cursor Follower script */
+        const spotlight = document.getElementById("spotlight");
+        document.addEventListener("mousemove", (e) => {
+            // Move spotlight
+            spotlight.style.left = `${e.clientX - 150}px`;
+            spotlight.style.top = `${e.clientY - 150}px`;
+
+            // Mouse Parallax Effect for widgets and cards
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            
+            const card = document.querySelector(".login-card");
+            if (card) {
+                card.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+            }
+            
+            const widgets = document.querySelectorAll(".dashboard-widget");
+            widgets.forEach((el, index) => {
+                const multiplier = (index + 1) * 0.55;
+                el.style.transform = `translate(${x * multiplier}px, ${y * multiplier}px)`;
+            });
+
+            const coinA = document.querySelector(".coin-a");
+            const coinB = document.querySelector(".coin-b");
+            if (coinA) coinA.style.transform = `translate(${x * 1.4}px, ${y * 1.4}px)`;
+            if (coinB) coinB.style.transform = `translate(${x * 1.1}px, ${y * 1.1}px)`;
+        });
+    </script>
+
+</body>
+</html>

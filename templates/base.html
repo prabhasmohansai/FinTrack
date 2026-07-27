@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - {% block title %}{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Core App CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body>
+
+    <!-- 1. Luxurious Golden Aurora Backdrop Mesh -->
+    <div class="aurora-mesh-container">
+        <div class="aurora-blob blob-gold"></div>
+        <div class="aurora-blob blob-amber"></div>
+        <div class="aurora-blob blob-orange"></div>
+    </div>
+    
+    <!-- Ambient waves -->
+    <div class="abstract-wave"></div>
+    
+    <!-- 2. Cursor Spotlight (Follows mouse movement in gold light) -->
+    <div class="cursor-spotlight" id="spotlight"></div>
+    
+    <!-- 3. Floating Sparkling Particles Layer -->
+    <div class="sparkle-layer">
+        <!-- Floating golden bubble particles of various sizes and depths -->
+        <span class="sparkling-dot" style="width: 25px; height: 25px; left: 10%; filter: blur(1px); background: linear-gradient(135deg, #FFD54F, #FFC107); opacity: 0.45; animation-delay: 0s; animation-duration: 11s;"></span>
+        <span class="sparkling-dot" style="width: 40px; height: 40px; left: 25%; filter: blur(3px); background: linear-gradient(135deg, #F59E0B, #EAB308); opacity: 0.4; animation-delay: 3s; animation-duration: 14s;"></span>
+        <span class="sparkling-dot" style="width: 20px; height: 20px; left: 45%; background: linear-gradient(135deg, #FFC107, #FBBF24); opacity: 0.5; animation-delay: 1.5s; animation-duration: 9s;"></span>
+        <span class="sparkling-dot" style="width: 45px; height: 45px; left: 70%; filter: blur(2px); background: linear-gradient(135deg, #EAB308, #D97706); opacity: 0.45; animation-delay: 4s; animation-duration: 16s;"></span>
+        <span class="sparkling-dot" style="width: 18px; height: 18px; left: 88%; background: linear-gradient(135deg, #FBBF24, #FFD54F); opacity: 0.5; animation-delay: 0.5s; animation-duration: 8s;"></span>
+    </div>
+
+    <!-- DYNAMIC SYSTEM LAYOUT WRAPPER -->
+    <div class="{% if current_user.is_authenticated %}dashboard-grid-container{% endif %}">
+
+        {% if current_user.is_authenticated %}
+            <!-- SIDEBAR (Left Panel) -->
+            <aside class="sidebar-wrapper">
+                <div class="sidebar-brand">
+                    <i class="bi bi-building-columns brand-icon"></i>
+                    <span class="brand-text">FinTrack</span>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('income.index') }}" class="nav-item {% if 'income' in request.endpoint or 'expense' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Transactions</span>
+                    </a>
+                    <a href="{{ url_for('budget.index') }}" class="nav-item {% if 'budget' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-pie-chart"></i>
+                        <span>Budgets</span>
+                    </a>
+                    <a href="{{ url_for('savings.index') }}" class="nav-item {% if 'savings' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-piggy-bank"></i>
+                        <span>Savings</span>
+                    </a>
+                    <a href="{{ url_for('reports.index') }}" class="nav-item {% if 'reports' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="{{ url_for('reports.index') }}" class="nav-item {% if 'reports' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-journals"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="{{ url_for('savings.index') }}" class="nav-item {% if 'savings' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-award"></i>
+                        <span>Goals</span>
+                    </a>
+                    <a href="{{ url_for('auth.profile') }}" class="nav-item {% if 'profile' in request.endpoint %}active{% endif %}">
+                        <i class="bi bi-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="{{ url_for('auth.logout') }}" class="logout-btn">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- TOP BAR (Header) -->
+            <header class="top-nav-wrapper">
+                <div class="nav-search-bar">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="nav-search-input" placeholder="Search transactions, budgets, insights...">
+                </div>
+                
+                <div class="nav-actions-area">
+                    <span class="nav-date-lbl" id="currentDateDisplay"></span>
+                    
+                    <!-- Undo / Redo controllers -->
+                    {% if session.get('undo_stack') %}
+                        <a href="{{ url_for('dashboard.undo_action') }}" class="btn-action-glow" title="Undo Last Transaction Action">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </a>
+                    {% endif %}
+                    {% if session.get('redo_stack') %}
+                        <a href="{{ url_for('dashboard.redo_action') }}" class="btn-action-glow" title="Redo Last Undone Action">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </a>
+                    {% endif %}
+
+                    <!-- Balance Chip -->
+                    <div class="balance-pill-chip">
+                        <span class="chip-lbl">Net Balance:</span>
+                        <span class="chip-val">₹{{ "{:,.2f}".format(global_net_savings or 0.0) }}</span>
+                    </div>
+
+                    <!-- Notification Dropdown -->
+                    <div class="dropdown">
+                        <button class="nav-btn-icon" id="bellDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-bell"></i>
+                            {% if global_notifications %}
+                                <span class="bell-badge-glow"></span>
+                            {% endif %}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end notification-dropdown shadow" aria-labelledby="bellDropdown">
+                            <div class="dropdown-header-custom d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-dark small">Notifications</span>
+                                {% if global_notifications %}
+                                    <form action="{{ url_for('dashboard.clear_notifications') }}" method="POST" class="m-0">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="clear-btn-lbl">Clear All</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                            <div class="notification-scroll-area">
+                                {% if global_notifications %}
+                                    {% for note in global_notifications %}
+                                        <li class="notification-item-custom">
+                                            <i class="bi bi-bell-fill text-warning mt-1" style="font-size: 0.85rem;"></i>
+                                            <div>
+                                                <p class="mb-0 text-dark small" style="line-height: 1.35; font-size: 0.82rem;">{{ note.message }}</p>
+                                                <span class="text-secondary small" style="font-size: 0.7rem;">{{ note.created_at.strftime('%m-%d %H:%M') }}</span>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="text-center py-4 text-muted">
+                                        <i class="bi bi-bell-slash fs-4 mb-2 d-block text-secondary"></i>
+                                        <span class="small">All caught up!</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </ul>
+                    </div>
+
+                    <!-- Avatar icon link -->
+                    <div class="profile-avatar-chip" onclick="location.href='{{ url_for('auth.profile') }}'">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar">
+                    </div>
+                </div>
+            </header>
+        {% endif %}
+
+        <!-- MAIN SCROLLABLE PANEL FOR CONTENT -->
+        <main class="{% if current_user.is_authenticated %}main-content-panel{% else %}container py-5 d-flex align-items-center justify-content-center min-vh-100{% endif %}">
+            <div class="{% if not current_user.is_authenticated %}w-100{% endif %}">
+                
+                <!-- Flash messages warnings -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="row {% if not current_user.is_authenticated %}justify-content-center{% endif %} mb-4">
+                            <div class="col-12 {% if not current_user.is_authenticated %}col-md-6 col-lg-5{% endif %}">
+                                {% for category, message in messages %}
+                                    <div class="validation-alert" role="alert">
+                                        <span class="d-flex align-items-center gap-2">
+                                            <i class="bi bi-info-circle-fill"></i> {{ message }}
+                                        </span>
+                                        <button type="button" class="btn-close" onclick="this.parentElement.remove()" aria-label="Close">×</button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Core App JS Scripts -->
+    <script>
+        // Render current Date
+        const dateEl = document.getElementById("currentDateDisplay");
+        if (dateEl) {
+            dateEl.innerText = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        /* Cursor Spotlight script */
+        const spotlight = document.getElementById("spotlight");
+        document.addEventListener("mousemove", (e) => {
+            spotlight.style.left = `${e.clientX - 150}px`;
+            spotlight.style.top = `${e.clientY - 150}px`;
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

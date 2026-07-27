@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <a href="{{ url_for('expense.index') }}" class="btn btn-outline-secondary btn-sm px-2 py-1"><i class="bi bi-chevron-left"></i> Back</a>
+                    <h3 class="fw-bold mb-0 text-dark">{{ title }}</h3>
+                </div>
+                
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="amount" class="form-label small fw-semibold text-secondary">Amount (₹)</label>
+                            {{ form.amount(class="form-control" + (" is-invalid" if form.amount.errors else ""), id="amount", placeholder="e.g. 150.00") }}
+                            {% if form.amount.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.amount.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="date" class="form-label small fw-semibold text-secondary">Date</label>
+                            {{ form.date(class="form-control" + (" is-invalid" if form.date.errors else ""), id="date", type="date") }}
+                            {% if form.date.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.date.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="category" class="form-label small fw-semibold text-secondary">Category</label>
+                        {{ form.category(class="form-select" + (" is-invalid" if form.category.errors else ""), id="category") }}
+                        {% if form.category.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.category.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="description" class="form-label small fw-semibold text-secondary">Description (Optional)</label>
+                        {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""), id="description", rows="3", placeholder="Brief description...") }}
+                        {% if form.description.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.description.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary py-2 btn-premium") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
