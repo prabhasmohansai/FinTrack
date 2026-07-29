@@ -7,7 +7,7 @@
     <!-- SECTION 1: WELCOME HERO (Actions beside welcome title on desktop) -->
     <header class="apple-welcome-section animate-fade-in" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
         <!-- Row 1: Heading and Buttons -->
-        <div class="d-flex align-items-center flex-wrap" style="gap: 28px; width: 100%;">
+        <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: 1.5rem; width: 100%;">
             <h1 class="apple-welcome-title" style="margin: 0; line-height: 1.1; white-space: nowrap;">Welcome, {{ current_user.username }} 👋</h1>
             <div class="apple-hero-actions-wrap" style="margin: 0;">
                 <a href="{{ url_for('income.add') }}" class="apple-hero-pill-btn apple-hero-btn-income"><i class="bi bi-plus-lg"></i> Add Income</a>
