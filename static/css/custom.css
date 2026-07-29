@@ -160,17 +160,79 @@ body {
     overflow: hidden;
 }
 
-.sparkling-dot {
+/* Animated 3D Gold Coins Background */
+.floating-coin-svg {
     position: absolute;
-    border-radius: 50%;
-    animation: sparkUp 12s infinite linear;
+    bottom: -60px;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 4px 10px rgba(217, 119, 6, 0.15));
 }
 
-@keyframes sparkUp {
-    0% { transform: translateY(110vh) scale(0.7); opacity: 0; }
-    10% { opacity: 0.9; }
-    90% { opacity: 0.9; }
-    100% { transform: translateY(-10vh) scale(1.15); opacity: 0; }
+.coin-anim-1 {
+    animation: coinFloat1 22s infinite linear;
+}
+
+.coin-anim-2 {
+    animation: coinFloat2 28s infinite linear;
+}
+
+.coin-anim-3 {
+    animation: coinFloat3 25s infinite linear;
+}
+
+@keyframes coinFloat1 {
+    0% {
+        transform: translateY(0) translateX(0) rotateY(0deg) rotateX(10deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.45;
+    }
+    90% {
+        opacity: 0.45;
+    }
+    100% {
+        transform: translateY(-120vh) translateX(40px) rotateY(360deg) rotateX(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes coinFloat2 {
+    0% {
+        transform: translateY(0) translateX(0) rotateY(0deg) rotateZ(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.35;
+    }
+    90% {
+        opacity: 0.35;
+    }
+    100% {
+        transform: translateY(-120vh) translateX(-50px) rotateY(180deg) rotateZ(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes coinFloat3 {
+    0% {
+        transform: translateY(0) translateX(0) rotateX(0deg) rotateZ(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.4;
+    }
+    85% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-120vh) translateX(30px) rotateX(360deg) rotateZ(-20deg);
+        opacity: 0;
+    }
 }
 
 /* 4. Structural Grid Layout */

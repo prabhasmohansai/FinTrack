@@ -34,14 +34,86 @@
     <!-- 2. Cursor Spotlight (Follows mouse movement in gold light) -->
     <div class="cursor-spotlight" id="spotlight"></div>
     
-    <!-- 3. Floating Sparkling Particles Layer -->
+    <!-- 3. Floating Gold Coins Background Layer -->
     <div class="sparkle-layer">
-        <!-- Floating golden bubble particles of various sizes and depths -->
-        <span class="sparkling-dot" style="width: 25px; height: 25px; left: 10%; filter: blur(1px); background: linear-gradient(135deg, #FFD54F, #FFC107); opacity: 0.45; animation-delay: 0s; animation-duration: 11s;"></span>
-        <span class="sparkling-dot" style="width: 40px; height: 40px; left: 25%; filter: blur(3px); background: linear-gradient(135deg, #F59E0B, #EAB308); opacity: 0.4; animation-delay: 3s; animation-duration: 14s;"></span>
-        <span class="sparkling-dot" style="width: 20px; height: 20px; left: 45%; background: linear-gradient(135deg, #FFC107, #FBBF24); opacity: 0.5; animation-delay: 1.5s; animation-duration: 9s;"></span>
-        <span class="sparkling-dot" style="width: 45px; height: 45px; left: 70%; filter: blur(2px); background: linear-gradient(135deg, #EAB308, #D97706); opacity: 0.45; animation-delay: 4s; animation-duration: 16s;"></span>
-        <span class="sparkling-dot" style="width: 18px; height: 18px; left: 88%; background: linear-gradient(135deg, #FBBF24, #FFD54F); opacity: 0.5; animation-delay: 0.5s; animation-duration: 8s;"></span>
+        <!-- Shared SVG Definitions for Metallic Gold Coins -->
+        <svg style="position: absolute; width: 0; height: 0; overflow: hidden;">
+            <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFE082" />
+                    <stop offset="30%" stop-color="#FACC15" />
+                    <stop offset="70%" stop-color="#EAB308" />
+                    <stop offset="100%" stop-color="#D97706" />
+                </linearGradient>
+                <linearGradient id="innerGold" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#FBBF24" />
+                    <stop offset="50%" stop-color="#F59E0B" />
+                    <stop offset="100%" stop-color="#D97706" />
+                </linearGradient>
+                <linearGradient id="embossedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF8E1" />
+                    <stop offset="100%" stop-color="#EAB308" />
+                </linearGradient>
+                <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.7)" />
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+                <radialGradient id="coinGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="80%" stop-color="rgba(217, 119, 6, 0.12)" />
+                    <stop offset="100%" stop-color="rgba(217, 119, 6, 0)" />
+                </radialGradient>
+                <filter id="embossShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0.8" dy="1.2" stdDeviation="0.8" flood-color="#7C2D12" flood-opacity="0.5" />
+                </filter>
+            </defs>
+        </svg>
+
+        <!-- Dynamic Floating Gold Coins (Various sizes, symbols, speeds) -->
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-anim-1" style="width: 44px; height: 44px; left: 8%; animation-delay: 0s;">
+            <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
+            <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
+            <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
+        </svg>
+
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-anim-2" style="width: 32px; height: 32px; left: 28%; animation-delay: 3s;">
+            <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
+            <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
+            <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
+        </svg>
+
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-anim-3" style="width: 48px; height: 48px; left: 50%; animation-delay: 1.5s;">
+            <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
+            <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
+            <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">F</text>
+            <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
+        </svg>
+
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-anim-1" style="width: 28px; height: 28px; left: 72%; animation-delay: 4.5s;">
+            <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
+            <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
+            <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
+        </svg>
+
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-anim-2" style="width: 38px; height: 38px; left: 90%; animation-delay: 0.8s;">
+            <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
+            <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
+            <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
+        </svg>
     </div>
 
     <!-- DYNAMIC SYSTEM LAYOUT WRAPPER -->
