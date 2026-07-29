@@ -155,7 +155,7 @@
             transition: left 0.1s ease-out, top 0.1s ease-out;
         }
 
-        /* 3. Floating Golden Bubbles & Sparkles Layer (Depth of Field) */
+        /* 3. Floating Gold Coins Layer (Optimized) */
         .sparkle-layer {
             position: absolute;
             top: 0;
@@ -165,81 +165,54 @@
             z-index: -1;
             pointer-events: none;
             overflow: hidden;
+            contain: paint; /* Isolates repaint boundary so scrolling doesn't redraw the background */
         }
 
-        /* Animated 3D Gold Coins Background */
+        /* Animated 3D Gold Coins Background - Structured 5-Lane System */
         .floating-coin-svg {
             position: absolute;
-            bottom: -60px;
-            z-index: -1;
+            bottom: -80px; /* Spawns completely outside viewport at the bottom */
+            z-index: -2;
             pointer-events: none;
             user-select: none;
             backface-visibility: hidden;
-            transform-style: preserve-3d;
-            filter: drop-shadow(0 4px 10px rgba(217, 119, 6, 0.15));
+            will-change: transform; /* Promotes coins to their own GPU compositor layer */
+            transform-style: flat; /* Much faster to repaint than preserve-3d during scrolling */
         }
 
-        .coin-anim-1 {
-            animation: coinFloat1 22s infinite linear;
+        @keyframes floatLane1 {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.45; }
+            90% { opacity: 0.45; }
+            100% { transform: translate3d(15px, -115vh, 0) rotate(5deg); opacity: 0; }
         }
 
-        .coin-anim-2 {
-            animation: coinFloat2 28s infinite linear;
+        @keyframes floatLane2 {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.35; }
+            85% { opacity: 0.35; }
+            100% { transform: translate3d(-15px, -115vh, 0) rotate(-4deg); opacity: 0; }
         }
 
-        .coin-anim-3 {
-            animation: coinFloat3 25s infinite linear;
+        @keyframes floatLane3 {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            12% { opacity: 0.4; }
+            88% { opacity: 0.4; }
+            100% { transform: translate3d(10px, -115vh, 0) rotate(3deg); opacity: 0; }
         }
 
-        @keyframes coinFloat1 {
-            0% {
-                transform: translateY(0) translateX(0) rotateY(0deg) rotateX(10deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.45;
-            }
-            90% {
-                opacity: 0.45;
-            }
-            100% {
-                transform: translateY(-120vh) translateX(40px) rotateY(360deg) rotateX(20deg);
-                opacity: 0;
-            }
+        @keyframes floatLane4 {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translate3d(-10px, -115vh, 0) rotate(-5deg); opacity: 0; }
         }
 
-        @keyframes coinFloat2 {
-            0% {
-                transform: translateY(0) translateX(0) rotateY(0deg) rotateZ(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.35;
-            }
-            90% {
-                opacity: 0.35;
-            }
-            100% {
-                transform: translateY(-120vh) translateX(-50px) rotateY(180deg) rotateZ(360deg);
-                opacity: 0;
-            }
-        }
-
-        @keyframes coinFloat3 {
-            0% {
-                transform: translateY(0) translateX(0) rotateX(0deg) rotateZ(0deg);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.4;
-            }
-            85% {
-                opacity: 0.4;
-            }
-            100% {
-                transform: translateY(-120vh) translateX(30px) rotateX(360deg) rotateZ(-20deg);
-                opacity: 0;
-            }
+        @keyframes floatLane5 {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            8% { opacity: 0.45; }
+            92% { opacity: 0.45; }
+            100% { transform: translate3d(12px, -115vh, 0) rotate(4deg); opacity: 0; }
         }
 
         /* Split Grid Height Controls */
@@ -977,9 +950,9 @@
     <!-- 2. Cursor Spotlight (Follows mouse movement in gold light) -->
     <div class="cursor-spotlight" id="spotlight"></div>
     
-    <!-- 3. Floating Gold Coins Background Layer -->
+    <!-- 3. Floating Gold Coins Background Layer (Optimized) -->
     <div class="sparkle-layer">
-        <!-- Shared SVG Definitions for Metallic Gold Coins -->
+        <!-- Shared SVG Definitions for Metallic Gold Coins (No expensive filter nodes) -->
         <svg style="position: absolute; width: 0; height: 0; overflow: hidden;">
             <defs>
                 <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1006,9 +979,6 @@
                     <stop offset="80%" stop-color="rgba(217, 119, 6, 0.12)" />
                     <stop offset="100%" stop-color="rgba(217, 119, 6, 0)" />
                 </radialGradient>
-                <filter id="embossShadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0.8" dy="1.2" stdDeviation="0.8" flood-color="#7C2D12" flood-opacity="0.5" />
-                </filter>
             </defs>
         </svg>
 
@@ -1020,15 +990,17 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">₹</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">₹</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
-        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-1" style="width: 18px; height: 18px; left: 10.5%; opacity: 0.25; filter: blur(1.5px); animation-delay: 7s; animation-duration: 28s;">
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-1" style="width: 18px; height: 18px; left: 10.5%; opacity: 0.18; animation-delay: 7s; animation-duration: 28s;">
             <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">₹</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">₹</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
         <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-1" style="width: 50px; height: 50px; left: 9.5%; animation-delay: 11s; animation-duration: 18s;">
@@ -1036,7 +1008,8 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">₹</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">₹</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
 
@@ -1046,15 +1019,17 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">$</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">$</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
-        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-2" style="width: 24px; height: 24px; left: 30.5%; opacity: 0.3; filter: blur(0.8px); animation-delay: 9s; animation-duration: 25s;">
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-2" style="width: 24px; height: 24px; left: 30.5%; opacity: 0.22; animation-delay: 9s; animation-duration: 25s;">
             <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">$</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">$</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
         <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-2" style="width: 32px; height: 32px; left: 29.5%; animation-delay: 13s; animation-duration: 23s;">
@@ -1062,7 +1037,8 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">$</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">$</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
 
@@ -1072,15 +1048,17 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">F</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">F</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">F</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
-        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-3" style="width: 18px; height: 18px; left: 50.5%; opacity: 0.25; filter: blur(2px); animation-delay: 6s; animation-duration: 27s;">
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-3" style="width: 18px; height: 18px; left: 50.5%; opacity: 0.15; animation-delay: 6s; animation-duration: 27s;">
             <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">F</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">F</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">F</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
         <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-3" style="width: 40px; height: 40px; left: 49.5%; animation-delay: 12s; animation-duration: 21s;">
@@ -1088,17 +1066,19 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">F</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">F</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">F</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
 
         <!-- Lane 4 (70% Horizontal Area) -->
-        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-4" style="width: 24px; height: 24px; left: 70%; opacity: 0.35; filter: blur(0.5px); animation-delay: 4.5s; animation-duration: 24s;">
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-4" style="width: 24px; height: 24px; left: 70%; opacity: 0.25; animation-delay: 4.5s; animation-duration: 24s;">
             <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">₹</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">₹</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
         <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-4" style="width: 32px; height: 32px; left: 70.5%; animation-delay: 8s; animation-duration: 22s;">
@@ -1106,15 +1086,17 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">₹</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">₹</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
-        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-4" style="width: 18px; height: 18px; left: 69.5%; opacity: 0.25; filter: blur(1px); animation-delay: 14s; animation-duration: 26s;">
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-4" style="width: 18px; height: 18px; left: 69.5%; opacity: 0.20; animation-delay: 14s; animation-duration: 26s;">
             <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">₹</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">₹</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">₹</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
 
@@ -1124,7 +1106,8 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">$</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">$</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
         <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-5" style="width: 50px; height: 50px; left: 90.5%; animation-delay: 5s; animation-duration: 18s;">
@@ -1132,15 +1115,17 @@
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">$</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">$</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
-        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-5" style="width: 24px; height: 24px; left: 89.5%; opacity: 0.3; filter: blur(1.5px); animation-delay: 10s; animation-duration: 25s;">
+        <svg viewBox="0 0 100 100" class="floating-coin-svg coin-lane-5" style="width: 24px; height: 24px; left: 89.5%; opacity: 0.18; animation-delay: 10s; animation-duration: 25s;">
             <circle cx="50" cy="50" r="48" fill="url(#coinGlow)" />
             <circle cx="50" cy="50" r="45" fill="url(#goldGrad)" stroke="#EAB308" stroke-width="1.5" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2" />
             <circle cx="50" cy="50" r="36" fill="url(#innerGold)" />
-            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle" filter="url(#embossShadow)">$</text>
+            <text x="50.8" y="60.8" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="#7C2D12" opacity="0.4" text-anchor="middle">$</text>
+            <text x="50" y="60" font-family="'Outfit', sans-serif" font-size="34" font-weight="900" fill="url(#embossedGrad)" text-anchor="middle">$</text>
             <path d="M 20 20 L 80 80" stroke="url(#shineGrad)" stroke-width="10" opacity="0.3" stroke-linecap="round" />
         </svg>
     </div>
