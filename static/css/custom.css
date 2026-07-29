@@ -1012,7 +1012,7 @@ body {
 }
 
 .apple-welcome-title {
-    font-size: 3.25rem; /* 52px */
+    font-size: 2.2rem; /* Reduced from 52px to 35px */
     font-weight: 800;
     letter-spacing: -0.04em;
     color: #0f172a; /* Dark Navy */
@@ -1024,7 +1024,7 @@ body {
 }
 
 .apple-welcome-subtitle {
-    font-size: 1.5rem; /* 24px */
+    font-size: 1.05rem; /* Reduced from 24px to 17px */
     font-weight: 500;
     letter-spacing: -0.02em;
     color: #64748b; /* Soft slate */
@@ -1540,10 +1540,10 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 52px; /* 52px height */
-    min-width: 145px; /* Consistent width */
+    height: 44px; /* Reduced from 52px */
+    min-width: 130px; /* Reduced from 145px */
     border-radius: 9999px; /* Rounded pill shape */
-    font-size: 0.95rem;
+    font-size: 0.88rem; /* Reduced from 0.95rem */
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1626,11 +1626,11 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.4rem 0.85rem;
+    padding: 0.25rem 0.6rem; /* Reduced from 0.4rem 0.85rem */
     background: rgba(255, 255, 255, 0.45);
     border: 1px solid rgba(255, 255, 255, 0.65);
     border-radius: 50px;
-    font-size: 0.82rem;
+    font-size: 0.75rem; /* Reduced from 0.82rem */
     font-weight: 700;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);

@@ -5,7 +5,7 @@
 <div class="apple-dashboard-container">
     
     <!-- SECTION 1: WELCOME HERO (Actions on the same row as heading) -->
-    <header class="apple-welcome-section animate-fade-in" style="margin-bottom: 2.5rem;">
+    <header class="apple-welcome-section animate-fade-in" style="margin-bottom: 1.5rem;">
         <!-- Row 1: Heading and Buttons -->
         <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: 1.5rem; width: 100%;">
             <h1 class="apple-welcome-title" style="margin: 0; line-height: 1.1;">Welcome, {{ current_user.username }} 👋</h1>
@@ -16,12 +16,12 @@
             </div>
         </div>
         <!-- Row 2: Subtitle directly below welcome heading -->
-        <p class="apple-welcome-subtitle" style="margin: 0.5rem 0 0 0;">Here's your financial overview today.</p>
+        <p class="apple-welcome-subtitle" style="margin: 0.4rem 0 0 0;">Here's your financial overview today.</p>
     </header>
 
     <!-- SECTION 2: NET WORTH HERO PANEL (Apple Wallet / Apple Card style) -->
     <section class="apple-overview-section animate-fade-in" style="animation-delay: 0.1s;">
-        <div class="apple-networth-card" style="margin-bottom: 0; padding: 1.5rem 2rem !important; min-height: 240px; max-height: 280px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: center;">
+        <div class="apple-networth-card" style="margin-bottom: 0; padding: 1.15rem 1.75rem !important; min-height: 180px; max-height: 220px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: center;">
             
             <!-- Main Content Area: Left & Right split -->
             <div class="row g-4 align-items-stretch" style="position: relative; z-index: 2;">
@@ -30,14 +30,14 @@
                 <div class="col-lg-8 d-flex flex-column justify-content-between">
                     <div>
                         <span class="apple-card-label" style="font-size: 0.85rem; letter-spacing: 0.08em;">Total Net Worth</span>
-                        <h2 class="apple-networth-amount" style="font-size: 3.2rem; margin: 0.25rem 0 0.35rem 0; line-height: 1.1;">₹{{ "{:,.2f}".format(net_savings) }}</h2>
-                        <span class="apple-card-trend" style="font-size: 0.95rem; font-weight: 600; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem;">
+                        <h2 class="apple-networth-amount" style="font-size: 2.35rem; margin: 0.15rem 0 0.25rem 0; line-height: 1.1;">₹{{ "{:,.2f}".format(net_savings) }}</h2>
+                        <span class="apple-card-trend" style="font-size: 0.85rem; font-weight: 600; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem;">
                             <i class="bi bi-arrow-up-right-circle-fill"></i> +8.4% this month
                         </span>
                     </div>
 
                     <!-- Tiny Chips below the amount -->
-                    <div class="d-flex flex-wrap gap-2 mt-3">
+                    <div class="d-flex flex-wrap gap-2 mt-2">
                         <!-- Income Chip -->
                         <div class="apple-metric-chip text-success">
                             <i class="bi bi-arrow-up-right-short"></i>
