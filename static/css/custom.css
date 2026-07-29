@@ -971,3 +971,188 @@ body {
     color: var(--slate-light);
     font-weight: 600;
 }
+
+/* Wealth Management Command Center Viewport System */
+@media (min-width: 1200px) {
+    /* Lock grid structure within 100vh viewport to prevent scrollbars */
+    .dashboard-viewport {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 125px); /* Perfectly fills the window */
+        gap: 0.75rem;
+        overflow: hidden;
+    }
+
+    .dashboard-row-hero {
+        flex: 0 0 auto;
+    }
+
+    .dashboard-row-metrics {
+        flex: 0 0 auto;
+    }
+
+    .dashboard-row-charts {
+        flex: 1 1 32%;
+        min-height: 0; /* Forces flex child height constraints */
+    }
+
+    .dashboard-row-lower {
+        flex: 1 1 32%;
+        min-height: 0;
+    }
+
+    .dashboard-row-bottom {
+        flex: 0 0 auto;
+    }
+
+    /* Tighten Glass Cards inside command center layout */
+    .dashboard-viewport .dashboard-glass-card {
+        padding: 0.85rem 1.1rem !important;
+        height: 100%;
+        margin-bottom: 0 !important;
+    }
+
+    /* Make card headers smaller to fit grid height */
+    .dashboard-viewport .card-header-custom {
+        padding: 0 0 0.5rem 0 !important;
+        margin-bottom: 0.65rem !important;
+    }
+    
+    .dashboard-viewport .chart-container {
+        height: calc(100% - 30px) !important;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .dashboard-viewport {
+        height: auto !important;
+        overflow-y: visible !important;
+    }
+}
+
+/* Stat Card formatting values */
+.card-more-link {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--amber);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.card-more-link:hover {
+    color: var(--gold-orange);
+}
+
+/* Health Gauge Widget */
+.health-gauge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+}
+
+.health-gauge-wrapper {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    margin-bottom: -5px;
+}
+
+.health-gauge-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.health-score-val {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--slate-dark);
+}
+
+.health-score-lbl {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+}
+
+/* Bottom Row item layouts */
+.bottom-grid-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+}
+
+.bottom-item-card {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(234, 179, 8, 0.18);
+    border-radius: 20px;
+    padding: 0.55rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bottom-item-card:hover {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(234, 179, 8, 0.3);
+    transform: translateY(-2px);
+}
+
+.bottom-item-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(234, 179, 8, 0.1);
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.bottom-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.bottom-item-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--slate-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bottom-item-val {
+    font-size: 0.7rem;
+    color: var(--slate-light);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Scrollbar Styling - Clean invisible look */
+.scrollbar-hidden::-webkit-scrollbar {
+    width: 4px;
+}
+.scrollbar-hidden::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scrollbar-hidden::-webkit-scrollbar-thumb {
+    background: rgba(234, 179, 8, 0.15);
+    border-radius: 10px;
+}
