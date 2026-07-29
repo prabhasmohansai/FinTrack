@@ -4,15 +4,23 @@
 {% block content %}
 <div class="apple-dashboard-container">
     
-    <!-- SECTION 1: WELCOME HERO (Lots of breathing space) -->
-    <header class="apple-welcome-section animate-fade-in">
-        <h1 class="apple-welcome-title">Welcome, {{ current_user.username }} 👋</h1>
-        <p class="apple-welcome-subtitle">Here's your financial overview today.</p>
+    <!-- SECTION 1: WELCOME HERO (With Quick Actions inline on desktop) -->
+    <header class="apple-welcome-section animate-fade-in d-flex justify-content-between align-items-center flex-wrap" style="gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="apple-welcome-text-wrap" style="flex: 1 1 auto; min-width: 300px;">
+            <h1 class="apple-welcome-title">Welcome, {{ current_user.username }} 👋</h1>
+            <p class="apple-welcome-subtitle" style="margin-top: 0.5rem;">Here's your financial overview today.</p>
+        </div>
+        
+        <div class="apple-hero-actions-wrap" style="flex: 0 1 auto;">
+            <a href="{{ url_for('income.add') }}" class="apple-hero-pill-btn apple-hero-btn-income"><i class="bi bi-plus-lg"></i> Add Income</a>
+            <a href="{{ url_for('expense.add') }}" class="apple-hero-pill-btn apple-hero-btn-expense"><i class="bi bi-dash-lg"></i> Add Expense</a>
+            <a href="{{ url_for('budget.index') }}" class="apple-hero-pill-btn apple-hero-btn-budget"><i class="bi bi-sliders"></i> Set Budget</a>
+        </div>
     </header>
 
     <!-- SECTION 2: NET WORTH HERO PANEL (Apple Wallet / Apple Card style) -->
     <section class="apple-overview-section animate-fade-in" style="animation-delay: 0.1s;">
-        <div class="apple-networth-card">
+        <div class="apple-networth-card" style="margin-bottom: 0;">
             <span class="apple-card-label">Total Net Worth</span>
             <div class="apple-networth-amount-row">
                 <h2 class="apple-networth-amount">₹{{ "{:,.2f}".format(net_savings) }}</h2>
@@ -31,13 +39,6 @@
             <div class="apple-card-footer">
                 <span class="apple-card-trend"><i class="bi bi-arrow-up-right-circle-fill"></i> +8.4% this month</span>
             </div>
-        </div>
-
-        <!-- QUICK ACTIONS (Below Financial Overview) -->
-        <div class="apple-quick-actions-bar">
-            <a href="{{ url_for('income.add') }}" class="apple-pill-btn apple-btn-income"><i class="bi bi-plus-circle-fill"></i> Add Income</a>
-            <a href="{{ url_for('expense.add') }}" class="apple-pill-btn apple-btn-expense"><i class="bi bi-dash-circle-fill"></i> Add Expense</a>
-            <a href="{{ url_for('budget.index') }}" class="apple-pill-btn apple-btn-budget"><i class="bi bi-sliders2-vertical"></i> Set Budget</a>
         </div>
     </section>
 
