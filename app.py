@@ -113,7 +113,9 @@ def create_app(config_class=Config):
         
     return app
 
+# Instantiate Flask application globally for production WSGI servers (Gunicorn/Render)
+app = create_app()
+
 if __name__ == '__main__':
-    app = create_app()
     # Run in debug mode for local development
     app.run(debug=True)
