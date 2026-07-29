@@ -1531,7 +1531,7 @@ body {
 /* Hero Quick Actions beside welcome section */
 .apple-hero-actions-wrap {
     display: flex;
-    gap: 20px; /* 20px–24px spacing */
+    gap: 18px; /* 18px spacing */
     align-items: center;
 }
 
@@ -1540,14 +1540,16 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 54px; /* 52px-56px height */
+    height: 52px; /* 52px height */
     min-width: 145px; /* Consistent width */
     border-radius: 9999px; /* Rounded pill shape */
     font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.25); /* Premium Glass border */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     cursor: pointer;
     position: relative;
     overflow: hidden;
