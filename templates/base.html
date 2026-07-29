@@ -165,9 +165,9 @@
                         </ul>
                     </div>
 
-                    <!-- Avatar icon link -->
+                    <!-- Avatar icon link (Letter Avatar) -->
                     <div class="profile-avatar-chip" onclick="location.href='{{ url_for('auth.profile') }}'">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar">
+                        {{ current_user.username[0] | upper if (current_user.is_authenticated and current_user.username) else 'U' }}
                     </div>
                 </div>
             </header>

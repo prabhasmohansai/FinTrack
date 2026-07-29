@@ -429,16 +429,25 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    overflow: hidden;
     border: 1.5px solid var(--amber);
     box-shadow: 0 2px 6px rgba(217, 119, 6, 0.15);
     cursor: pointer;
+    background: linear-gradient(135deg, var(--gold-yellow), var(--amber));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    user-select: none;
+    transition: all 0.25s ease;
 }
 
-.profile-avatar-chip img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.profile-avatar-chip:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+    border-color: var(--gold-orange);
 }
 
 /* Notification dropdown card */
