@@ -1540,10 +1540,10 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 44px; /* Reduced from 52px */
-    min-width: 130px; /* Reduced from 145px */
+    height: 50px; /* Exactly 50px height */
+    min-width: 140px; /* Consistent width */
     border-radius: 9999px; /* Rounded pill shape */
-    font-size: 0.88rem; /* Reduced from 0.95rem */
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1599,14 +1599,16 @@ body {
 /* Responsive Media Queries */
 @media (max-width: 767.98px) {
     .apple-hero-actions-wrap {
-        gap: 10px; /* Reduced gap on tablets to stay beside welcome */
-        margin-top: 0; /* Keep it inline beside the text */
-        width: auto; /* Don't force full width */
+        gap: 12px;
+        margin-top: 0.75rem;
+        width: auto;
+        justify-content: flex-start;
+        flex-wrap: wrap;
     }
     .apple-hero-pill-btn {
-        min-width: 110px; /* Smaller minimum width on small screens */
-        height: 40px; /* Shorter buttons on tablets */
-        font-size: 0.8rem; /* Smaller font on tablets */
+        min-width: 120px;
+        height: 44px;
+        font-size: 0.85rem;
     }
 }
 
@@ -1617,16 +1619,16 @@ body {
         gap: 1rem !important;
     }
     .apple-hero-actions-wrap {
+        flex-direction: column; /* Stack vertically on mobile */
+        align-items: stretch;
         width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 0.5rem;
+        gap: 10px;
+        margin-top: 1rem;
     }
     .apple-hero-pill-btn {
-        flex: 1;
-        min-width: 0;
-        height: 38px;
-        font-size: 0.78rem;
+        width: 100%;
+        height: 50px; /* Stays at 50px height on mobile */
+        font-size: 0.9rem;
     }
 }
 
