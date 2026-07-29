@@ -1599,24 +1599,34 @@ body {
 /* Responsive Media Queries */
 @media (max-width: 767.98px) {
     .apple-hero-actions-wrap {
-        gap: 16px;
-        margin-top: 1rem;
-        width: 100%;
-        justify-content: flex-start;
+        gap: 10px; /* Reduced gap on tablets to stay beside welcome */
+        margin-top: 0; /* Keep it inline beside the text */
+        width: auto; /* Don't force full width */
+    }
+    .apple-hero-pill-btn {
+        min-width: 110px; /* Smaller minimum width on small screens */
+        height: 40px; /* Shorter buttons on tablets */
+        font-size: 0.8rem; /* Smaller font on tablets */
     }
 }
 
 @media (max-width: 575.98px) {
-    .apple-hero-actions-wrap {
+    .apple-welcome-section {
         flex-direction: column;
-        align-items: stretch;
+        align-items: flex-start !important;
+        gap: 1rem !important;
+    }
+    .apple-hero-actions-wrap {
         width: 100%;
-        gap: 12px;
-        margin-top: 1.5rem;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 0.5rem;
     }
     .apple-hero-pill-btn {
-        width: 100%;
-        height: 52px;
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+        font-size: 0.78rem;
     }
 }
 
