@@ -160,79 +160,50 @@ body {
     overflow: hidden;
 }
 
-/* Animated 3D Gold Coins Background */
+/* Animated 3D Gold Coins Background - Structured 5-Lane System */
 .floating-coin-svg {
     position: absolute;
-    bottom: -60px;
-    z-index: -1;
+    bottom: -80px; /* Spawns completely outside viewport at the bottom */
+    z-index: -2;
     pointer-events: none;
     user-select: none;
     backface-visibility: hidden;
-    transform-style: preserve-3d;
-    filter: drop-shadow(0 4px 10px rgba(217, 119, 6, 0.15));
+    filter: drop-shadow(0 4px 8px rgba(217, 119, 6, 0.12));
 }
 
-.coin-anim-1 {
-    animation: coinFloat1 22s infinite linear;
+@keyframes floatLane1 {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.45; }
+    90% { opacity: 0.45; }
+    100% { transform: translate3d(15px, -115vh, 0) rotate(5deg); opacity: 0; }
 }
 
-.coin-anim-2 {
-    animation: coinFloat2 28s infinite linear;
+@keyframes floatLane2 {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.35; }
+    85% { opacity: 0.35; }
+    100% { transform: translate3d(-15px, -115vh, 0) rotate(-4deg); opacity: 0; }
 }
 
-.coin-anim-3 {
-    animation: coinFloat3 25s infinite linear;
+@keyframes floatLane3 {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.4; }
+    88% { opacity: 0.4; }
+    100% { transform: translate3d(10px, -115vh, 0) rotate(3deg); opacity: 0; }
 }
 
-@keyframes coinFloat1 {
-    0% {
-        transform: translateY(0) translateX(0) rotateY(0deg) rotateX(10deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: 0.45;
-    }
-    90% {
-        opacity: 0.45;
-    }
-    100% {
-        transform: translateY(-120vh) translateX(40px) rotateY(360deg) rotateX(20deg);
-        opacity: 0;
-    }
+@keyframes floatLane4 {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translate3d(-10px, -115vh, 0) rotate(-5deg); opacity: 0; }
 }
 
-@keyframes coinFloat2 {
-    0% {
-        transform: translateY(0) translateX(0) rotateY(0deg) rotateZ(0deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: 0.35;
-    }
-    90% {
-        opacity: 0.35;
-    }
-    100% {
-        transform: translateY(-120vh) translateX(-50px) rotateY(180deg) rotateZ(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes coinFloat3 {
-    0% {
-        transform: translateY(0) translateX(0) rotateX(0deg) rotateZ(0deg);
-        opacity: 0;
-    }
-    15% {
-        opacity: 0.4;
-    }
-    85% {
-        opacity: 0.4;
-    }
-    100% {
-        transform: translateY(-120vh) translateX(30px) rotateX(360deg) rotateZ(-20deg);
-        opacity: 0;
-    }
+@keyframes floatLane5 {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.45; }
+    92% { opacity: 0.45; }
+    100% { transform: translate3d(12px, -115vh, 0) rotate(4deg); opacity: 0; }
 }
 
 /* 4. Structural Grid Layout */
