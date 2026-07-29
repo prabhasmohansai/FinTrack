@@ -21,23 +21,23 @@
 
     <!-- SECTION 2: NET WORTH HERO PANEL (Apple Wallet / Apple Card style) -->
     <section class="apple-overview-section animate-fade-in" style="animation-delay: 0.1s;">
-        <div class="apple-networth-card" style="margin-bottom: 0; padding-bottom: 0; overflow: hidden; position: relative;">
+        <div class="apple-networth-card" style="margin-bottom: 0; padding: 1.5rem 2rem !important; min-height: 240px; max-height: 280px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: center;">
             
             <!-- Main Content Area: Left & Right split -->
-            <div class="row g-4" style="position: relative; z-index: 2; margin-bottom: 1rem;">
+            <div class="row g-4 align-items-stretch" style="position: relative; z-index: 2;">
                 
-                <!-- Left Side: Net Worth & Tiny Chips -->
-                <div class="col-lg-7 d-flex flex-column justify-content-between">
+                <!-- Left Side: Net Worth & Tiny Chips (65%) -->
+                <div class="col-lg-8 d-flex flex-column justify-content-between">
                     <div>
                         <span class="apple-card-label" style="font-size: 0.85rem; letter-spacing: 0.08em;">Total Net Worth</span>
-                        <h2 class="apple-networth-amount" style="font-size: 3.5rem; margin: 0.35rem 0 0.5rem 0;">₹{{ "{:,.2f}".format(net_savings) }}</h2>
-                        <span class="apple-card-trend" style="font-size: 0.95rem; font-weight: 600; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 1.5rem;">
+                        <h2 class="apple-networth-amount" style="font-size: 3.2rem; margin: 0.25rem 0 0.35rem 0; line-height: 1.1;">₹{{ "{:,.2f}".format(net_savings) }}</h2>
+                        <span class="apple-card-trend" style="font-size: 0.95rem; font-weight: 600; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem;">
                             <i class="bi bi-arrow-up-right-circle-fill"></i> +8.4% this month
                         </span>
                     </div>
 
                     <!-- Tiny Chips below the amount -->
-                    <div class="d-flex flex-wrap gap-2 mt-2">
+                    <div class="d-flex flex-wrap gap-2 mt-3">
                         <!-- Income Chip -->
                         <div class="apple-metric-chip text-success">
                             <i class="bi bi-arrow-up-right-short"></i>
@@ -62,79 +62,57 @@
                     </div>
                 </div>
 
-                <!-- Right Side: 3 Compact Vertical Info Blocks -->
-                <div class="col-lg-5 d-flex flex-column justify-content-between" style="border-left: 1px solid rgba(234, 179, 8, 0.12); padding-left: 2rem;">
+                <!-- Right Side: 3 Compact Vertical Snapshot Rows (35%) -->
+                <div class="col-lg-4 d-flex flex-column justify-content-between" style="border-left: 1px solid rgba(234, 179, 8, 0.12); padding-left: 1.75rem;">
                     
+                    <span class="apple-card-label" style="font-size: 0.75rem; letter-spacing: 0.05em; color: #64748b; margin-bottom: 0.5rem; display: block;">Monthly Snapshot</span>
+
                     <!-- Monthly Income Block -->
-                    <div class="apple-compact-block d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="apple-block-icon icon-inc"><i class="bi bi-graph-up-arrow"></i></div>
-                            <div class="d-flex flex-column">
-                                <span class="apple-block-title">Monthly Income</span>
-                                <span class="apple-block-val">₹{{ "{:,.0f}".format(total_income) }}</span>
-                            </div>
+                    <div class="apple-compact-block d-flex align-items-center justify-content-between py-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="apple-block-icon icon-inc" style="width: 24px; height: 24px; font-size: 0.75rem;"><i class="bi bi-arrow-up-right"></i></div>
+                            <span class="apple-block-title" style="font-size: 0.8rem;">Income</span>
                         </div>
-                        <span class="apple-block-trend text-success"><i class="bi bi-circle-fill" style="font-size: 0.4rem; margin-right: 0.25rem;"></i> +12%</span>
+                        <div class="text-end">
+                            <span class="apple-block-val" style="font-size: 0.95rem; display: block;">₹{{ "{:,.0f}".format(total_income) }}</span>
+                            <span class="apple-block-trend text-success" style="font-size: 0.7rem;"><i class="bi bi-circle-fill" style="font-size: 0.35rem; margin-right: 0.15rem;"></i> +12%</span>
+                        </div>
                     </div>
 
-                    <div class="apple-block-divider"></div>
+                    <div class="apple-block-divider" style="margin: 0.25rem 0;"></div>
 
                     <!-- Monthly Expenses Block -->
-                    <div class="apple-compact-block d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="apple-block-icon icon-exp"><i class="bi bi-graph-down-arrow"></i></div>
-                            <div class="d-flex flex-column">
-                                <span class="apple-block-title">Monthly Expenses</span>
-                                <span class="apple-block-val">₹{{ "{:,.0f}".format(total_expense) }}</span>
-                            </div>
+                    <div class="apple-compact-block d-flex align-items-center justify-content-between py-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="apple-block-icon icon-exp" style="width: 24px; height: 24px; font-size: 0.75rem;"><i class="bi bi-arrow-down-left"></i></div>
+                            <span class="apple-block-title" style="font-size: 0.8rem;">Expenses</span>
                         </div>
-                        <span class="apple-block-trend text-danger"><i class="bi bi-circle-fill" style="font-size: 0.4rem; margin-right: 0.25rem;"></i> -4%</span>
+                        <div class="text-end">
+                            <span class="apple-block-val" style="font-size: 0.95rem; display: block;">₹{{ "{:,.0f}".format(total_expense) }}</span>
+                            <span class="apple-block-trend text-danger" style="font-size: 0.7rem;"><i class="bi bi-circle-fill" style="font-size: 0.35rem; margin-right: 0.15rem;"></i> -4%</span>
+                        </div>
                     </div>
 
-                    <div class="apple-block-divider"></div>
+                    <div class="apple-block-divider" style="margin: 0.25rem 0;"></div>
 
                     <!-- Savings Goals Block -->
-                    <div class="apple-compact-block d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="apple-block-icon icon-sav"><i class="bi bi-piggy-bank"></i></div>
-                            <div class="d-flex flex-column">
-                                <span class="apple-block-title">Savings</span>
-                                <span class="apple-block-val">₹{{ "{:,.0f}".format(total_savings) }}</span>
-                            </div>
+                    <div class="apple-compact-block d-flex align-items-center justify-content-between py-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="apple-block-icon icon-sav" style="width: 24px; height: 24px; font-size: 0.75rem;"><i class="bi bi-piggy-bank"></i></div>
+                            <span class="apple-block-title" style="font-size: 0.8rem;">Savings</span>
                         </div>
-                        {% set first_goal_pct = 15 %}
-                        {% if savings_goals and savings_goals[0].target_amount > 0 %}
-                            {% set first_goal_pct = ((savings_goals[0].current_amount / savings_goals[0].target_amount) * 100) | int %}
-                        {% endif %}
-                        <span class="apple-block-trend text-warning"><i class="bi bi-circle-fill" style="font-size: 0.4rem; margin-right: 0.25rem;"></i> {{ first_goal_pct }}% Goal Completed</span>
+                        <div class="text-end">
+                            <span class="apple-block-val" style="font-size: 0.95rem; display: block;">₹{{ "{:,.0f}".format(total_savings) }}</span>
+                            {% set first_goal_pct = 15 %}
+                            {% if savings_goals and savings_goals[0].target_amount > 0 %}
+                                {% set first_goal_pct = ((savings_goals[0].current_amount / savings_goals[0].target_amount) * 100) | int %}
+                            {% endif %}
+                            <span class="apple-block-trend text-warning" style="font-size: 0.7rem;"><i class="bi bi-circle-fill" style="font-size: 0.35rem; margin-right: 0.15rem;"></i> {{ first_goal_pct }}%</span>
+                        </div>
                     </div>
 
                 </div>
 
-            </div>
-
-            <!-- Full-width Stretched bottom background line graph (Apple Stocks / Card style) -->
-            <div class="apple-stretched-graph-container" style="margin: 0 -2rem; height: 90px; position: relative; z-index: 1;">
-                <svg viewBox="0 0 1000 90" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block;">
-                    <!-- Ambient gold gradient fill below line -->
-                    <path d="M0,80 Q200,20 400,60 T800,10 T1000,5 L1000,90 L0,90 Z" fill="url(#stretchedGradFill)" opacity="0.12" />
-                    <!-- Gold curved chart line -->
-                    <path d="M0,80 Q200,20 400,60 T800,10 T1000,5" stroke="url(#stretchedGradLine)" stroke-width="4" stroke-linecap="round" fill="none" class="animate-chart-line" />
-                    <!-- Highlighted end point node -->
-                    <circle cx="1000" cy="5" r="5" fill="#F59E0B" />
-                    <circle cx="1000" cy="5" r="10" fill="#F59E0B" opacity="0.3" class="animate-ping-node" />
-                    <defs>
-                        <linearGradient id="stretchedGradLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#F59E0B" />
-                            <stop offset="50%" stop-color="#FBBF24" />
-                            <stop offset="100%" stop-color="#D97706" />
-                        </linearGradient>
-                        <linearGradient id="stretchedGradFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#FBBF24" />
-                            <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0" />
-                        </linearGradient>
-                    </defs>
-                </svg>
             </div>
 
         </div>
