@@ -1,417 +1,251 @@
 {% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
+{% block title %}Overview{% endblock %}
 
 {% block content %}
-<div class="dashboard-viewport">
+<div class="apple-dashboard-container">
     
-    <!-- 1. Hero Section -->
-    <div class="dashboard-row-hero d-flex justify-content-between align-items-center mb-4" style="animation: slideUpFadeIn 0.8s ease-out;">
-        <div>
-            <h2 class="fw-bold mb-0" style="font-size: 1.65rem; background: linear-gradient(135deg, var(--gold-orange), var(--luxury-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                Welcome, {{ current_user.username }} 👋
-            </h2>
-            <p class="text-secondary small mb-0" style="font-size: 0.82rem;">Here's your financial overview for today.</p>
-        </div>
-        
-        <div class="d-flex gap-2">
-            <a href="{{ url_for('income.add') }}" class="btn-action-pill btn-income-pill" style="padding: 0.45rem 1rem; font-size: 0.8rem;"><i class="bi bi-plus-lg"></i> Income</a>
-            <a href="{{ url_for('expense.add') }}" class="btn-action-pill btn-expense-pill" style="padding: 0.45rem 1rem; font-size: 0.8rem;"><i class="bi bi-plus-lg"></i> Expense</a>
-            <a href="{{ url_for('budget.index') }}" class="btn-action-pill btn-budget-pill" style="padding: 0.45rem 1rem; font-size: 0.8rem;"><i class="bi bi-sliders"></i> Budget</a>
-        </div>
-    </div>
+    <!-- SECTION 1: WELCOME HERO (Lots of breathing space) -->
+    <header class="apple-welcome-section animate-fade-in">
+        <h1 class="apple-welcome-title">Welcome, {{ current_user.username }} 👋</h1>
+        <p class="apple-welcome-subtitle">Here's your financial overview today.</p>
+    </header>
 
-    <!-- 2. Summary Cards (Row 1) - Refined Premium Layout -->
-    <div class="dashboard-row-metrics row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4" style="animation: slideUpFadeIn 0.9s ease-out both;">
-        
-        <!-- Stat Card: Total Balance -->
-        <div class="col">
-            <div class="dashboard-glass-card d-flex flex-column justify-content-between h-100" style="padding: 0.65rem 0.85rem !important; min-height: 125px;">
-                <!-- Top: Title + Icon -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="text-secondary" style="font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em;">Total Balance</span>
-                    <div class="bottom-item-icon" style="width: 32px; height: 32px; font-size: 1.15rem; margin: 0; background-color: rgba(234, 179, 8, 0.1); color: var(--amber);"><i class="bi bi-cash-coin"></i></div>
+    <!-- SECTION 2: NET WORTH HERO PANEL (Apple Wallet / Apple Card style) -->
+    <section class="apple-overview-section animate-fade-in" style="animation-delay: 0.1s;">
+        <div class="apple-networth-card">
+            <span class="apple-card-label">Total Net Worth</span>
+            <div class="apple-networth-amount-row">
+                <h2 class="apple-networth-amount">₹{{ "{:,.2f}".format(net_savings) }}</h2>
+                <div class="apple-networth-sparkline">
+                    <svg viewBox="0 0 120 30" style="width: 120px; height: 36px;">
+                        <path d="M0,25 Q20,10 40,25 T80,5 L120,2" stroke="url(#netWorthGrad)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <defs>
+                            <linearGradient id="netWorthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#EAB308" />
+                                <stop offset="100%" stop-color="#D97706" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
                 </div>
-                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
-                <div class="d-flex justify-content-between align-items-center my-0.5">
-                    <h4 class="fw-bold mb-0 text-dark" style="font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">₹{{ "{:,.0f}".format(net_savings) }}</h4>
-                    <div style="width: 90px; height: 34px; flex-shrink: 0;">
-                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
-                            <path d="M0,25 Q15,5 30,20 T60,10 T90,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad1)" opacity="0.08"/>
-                            <path d="M0,25 Q15,5 30,20 T60,10 T90,5 L100,2" stroke="var(--amber)" stroke-width="2.5" fill="none"/>
-                            <defs>
-                                <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="var(--amber)"/>
-                                    <stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <!-- Bottom: Percentage Change (left) + View Button (right) -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold text-success" style="font-size: 1.15rem; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> +8.4%</span>
-                    <a href="{{ url_for('savings.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 1rem; font-weight: 600;">View <i class="bi bi-arrow-right-short"></i></a>
-                </div>
+            </div>
+            <div class="apple-card-footer">
+                <span class="apple-card-trend"><i class="bi bi-arrow-up-right-circle-fill"></i> +8.4% this month</span>
             </div>
         </div>
 
-        <!-- Stat Card: Income -->
-        <div class="col">
-            <div class="dashboard-glass-card d-flex flex-column justify-content-between h-100" style="padding: 0.65rem 0.85rem !important; min-height: 125px;">
-                <!-- Top: Title + Icon -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="text-secondary" style="font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em;">Total Income</span>
-                    <div class="bottom-item-icon text-success" style="background-color: rgba(16, 185, 129, 0.1); width: 32px; height: 32px; font-size: 1.15rem; margin: 0;"><i class="bi bi-graph-up-arrow"></i></div>
-                </div>
-                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
-                <div class="d-flex justify-content-between align-items-center my-0.5">
-                    <h4 class="fw-bold mb-0 text-success" style="font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">₹{{ "{:,.0f}".format(total_income) }}</h4>
-                    <div style="width: 90px; height: 34px; flex-shrink: 0;">
-                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
-                            <path d="M0,25 Q20,10 40,25 T80,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad2)" opacity="0.08"/>
-                            <path d="M0,25 Q20,10 40,25 T80,5 L100,2" stroke="#10b981" stroke-width="2.5" fill="none"/>
-                            <defs>
-                                <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#10b981"/>
-                                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <!-- Bottom: Percentage Change (left) + View Button (right) -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold text-success" style="font-size: 1.15rem; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> +12.1%</span>
-                    <a href="{{ url_for('income.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 1rem; font-weight: 600;">View <i class="bi bi-arrow-right-short"></i></a>
-                </div>
-            </div>
+        <!-- QUICK ACTIONS (Below Financial Overview) -->
+        <div class="apple-quick-actions-bar">
+            <a href="{{ url_for('income.add') }}" class="apple-pill-btn apple-btn-income"><i class="bi bi-plus-circle-fill"></i> Add Income</a>
+            <a href="{{ url_for('expense.add') }}" class="apple-pill-btn apple-btn-expense"><i class="bi bi-dash-circle-fill"></i> Add Expense</a>
+            <a href="{{ url_for('budget.index') }}" class="apple-pill-btn apple-btn-budget"><i class="bi bi-sliders2-vertical"></i> Set Budget</a>
         </div>
+    </section>
 
-        <!-- Stat Card: Expenses -->
-        <div class="col">
-            <div class="dashboard-glass-card d-flex flex-column justify-content-between h-100" style="padding: 0.65rem 0.85rem !important; min-height: 125px;">
-                <!-- Top: Title + Icon -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="text-secondary" style="font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em;">Total Expense</span>
-                    <div class="bottom-item-icon text-danger" style="background-color: rgba(239, 68, 68, 0.1); width: 32px; height: 32px; font-size: 1.15rem; margin: 0;"><i class="bi bi-graph-down-arrow"></i></div>
+    <!-- SECTION 3: ANALYTICS (Cash Flow Trend [70%] & Category Breakdown [30%]) -->
+    <section class="apple-row apple-analytics-row animate-fade-in" style="animation-delay: 0.2s;">
+        <!-- Left: Cash Flow Chart -->
+        <div class="apple-col-8">
+            <div class="apple-glass-card">
+                <div class="apple-card-header">
+                    <h3 class="apple-section-title">Cash Flow</h3>
+                    <a href="{{ url_for('reports.index') }}" class="apple-text-link">Details <i class="bi bi-chevron-right"></i></a>
                 </div>
-                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
-                <div class="d-flex justify-content-between align-items-center my-0.5">
-                    <h4 class="fw-bold mb-0 text-danger" style="font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">₹{{ "{:,.0f}".format(total_expense) }}</h4>
-                    <div style="width: 90px; height: 34px; flex-shrink: 0;">
-                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
-                            <path d="M0,5 Q30,10 50,5 T80,25 L100,28 L100,30 L0,30 Z" fill="url(#sparkGrad3)" opacity="0.08"/>
-                            <path d="M0,5 Q30,10 50,5 T80,25 L100,28" stroke="#ef4444" stroke-width="2.5" fill="none"/>
-                            <defs>
-                                <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#ef4444"/>
-                                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <!-- Bottom: Percentage Change (left) + View Button (right) -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold text-danger" style="font-size: 1.15rem; font-weight: 600;"><i class="bi bi-arrow-down-short"></i> -4.2%</span>
-                    <a href="{{ url_for('income.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 1rem; font-weight: 600;">View <i class="bi bi-arrow-right-short"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Stat Card: Savings -->
-        <div class="col">
-            <div class="dashboard-glass-card d-flex flex-column justify-content-between h-100" style="padding: 0.65rem 0.85rem !important; min-height: 125px;">
-                <!-- Top: Title + Icon -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="text-secondary" style="font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em;">Total Savings</span>
-                    <div class="bottom-item-icon" style="width: 32px; height: 32px; font-size: 1.15rem; margin: 0; background-color: rgba(234, 179, 8, 0.1); color: var(--amber);"><i class="bi bi-piggy-bank"></i></div>
-                </div>
-                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
-                <div class="d-flex justify-content-between align-items-center my-0.5">
-                    {% set total_savings = savings_goals | map(attribute='current_amount') | sum %}
-                    <h4 class="fw-bold mb-0 text-dark" style="font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">₹{{ "{:,.0f}".format(total_savings) }}</h4>
-                    <div style="width: 90px; height: 34px; flex-shrink: 0;">
-                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
-                            <path d="M0,25 Q15,15 40,25 T75,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad4)" opacity="0.08"/>
-                            <path d="M0,25 Q15,15 40,25 T75,5 L100,2" stroke="var(--gold-orange)" stroke-width="2.5" fill="none"/>
-                            <defs>
-                                <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="var(--gold-orange)"/>
-                                    <stop offset="100%" stop-color="var(--gold-orange)" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <!-- Bottom: Percentage Change (left) + View Button (right) -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold text-success" style="font-size: 1.15rem; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> +14.6%</span>
-                    <a href="{{ url_for('savings.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 1rem; font-weight: 600;">View <i class="bi bi-arrow-right-short"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Stat Card: Investments -->
-        <div class="col">
-            <div class="dashboard-glass-card d-flex flex-column justify-content-between h-100" style="padding: 0.65rem 0.85rem !important; min-height: 125px;">
-                <!-- Top: Title + Icon -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="text-secondary" style="font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em;">Investments</span>
-                    <div class="bottom-item-icon text-info" style="background-color: rgba(6, 182, 212, 0.1); width: 32px; height: 32px; font-size: 1.15rem; margin: 0;"><i class="bi bi-award"></i></div>
-                </div>
-                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
-                <div class="d-flex justify-content-between align-items-center my-0.5">
-                    <h4 class="fw-bold mb-0" style="color: #06b6d4; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">₹72,400</h4>
-                    <div style="width: 90px; height: 34px; flex-shrink: 0;">
-                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
-                            <path d="M0,25 Q25,20 50,10 T85,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad5)" opacity="0.08"/>
-                            <path d="M0,25 Q25,20 50,10 T85,5 L100,2" stroke="#06b6d4" stroke-width="2.5" fill="none"/>
-                            <defs>
-                                <linearGradient id="sparkGrad5" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#06b6d4"/>
-                                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <!-- Bottom: Percentage Change (left) + View Button (right) -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="fw-bold text-success" style="font-size: 1.15rem; font-weight: 600;"><i class="bi bi-arrow-up-short"></i> +18.2%</span>
-                    <a href="{{ url_for('savings.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 1rem; font-weight: 600;">View <i class="bi bi-arrow-right-short"></i></a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- 3. Main Analytics Section (Row 2) -->
-    <div class="dashboard-row-charts row g-4" style="animation: slideUpFadeIn 1s ease-out both;">
-        <!-- Left: Cash Flow Trend (70%) -->
-        <div class="col-lg-8" style="height: 100%;">
-            <div class="dashboard-glass-card d-flex flex-column h-100">
-                <div class="card-header-custom d-flex justify-content-between align-items-center">
-                    <h5>Cash Flow Trend</h5>
-                    <a href="{{ url_for('reports.index') }}" class="card-more-link">View Report</a>
-                </div>
-                <div class="chart-container flex-grow-1" style="position: relative; width: 100%;">
+                <div class="apple-chart-wrap">
                     <canvas id="incomeExpenseChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- Right: Donut Chart Allocation (30%) -->
-        <div class="col-lg-4" style="height: 100%;">
-            <div class="dashboard-glass-card d-flex flex-column h-100">
-                <div class="card-header-custom d-flex justify-content-between align-items-center">
-                    <h5>Expense Allocation</h5>
-                    <a href="{{ url_for('reports.index') }}" class="card-more-link">Analyze</a>
+        <!-- Right: Expense Breakdown Donut -->
+        <div class="apple-col-4">
+            <div class="apple-glass-card">
+                <div class="apple-card-header">
+                    <h3 class="apple-section-title">Allocation</h3>
+                    <a href="{{ url_for('reports.index') }}" class="apple-text-link">Analyze <i class="bi bi-chevron-right"></i></a>
                 </div>
-                <div class="flex-grow-1 d-flex align-items-center justify-content-center" style="position: relative; width: 100%; min-height: 0;">
+                <div class="apple-chart-wrap-donut">
                     {% if category_summary %}
-                        <div class="chart-container" style="position: relative; width: 100%; height: 100%;">
-                            <canvas id="categoryChart"></canvas>
-                        </div>
+                        <canvas id="categoryChart"></canvas>
                     {% else %}
-                        <div class="text-center py-4 text-muted">
-                            <i class="bi bi-pie-chart-fill display-5 text-secondary mb-2 opacity-50"></i>
-                            <p class="mb-0 small">No expense Allocation data logged</p>
+                        <div class="apple-empty-state">
+                            <i class="bi bi-pie-chart"></i>
+                            <p>No transaction allocation logged</p>
                         </div>
                     {% endif %}
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- 4. Lower Section (Row 3) -->
-    <div class="dashboard-row-lower row g-4" style="animation: slideUpFadeIn 1.1s ease-out both;">
-        <!-- Left Column: Budget, Savings, Health Score (70%) -->
-        <div class="col-lg-8" style="height: 100%;">
-            <div class="dashboard-glass-card h-100">
-                <div class="row h-100 g-4">
-                    
-                    <!-- Budgets Progress -->
-                    <div class="col-md-4 d-flex flex-column justify-content-between" style="border-right: 1px solid rgba(234, 179, 8, 0.15); padding-right: 0.75rem;">
-                        <div>
-                            <div class="card-header-custom d-flex justify-content-between align-items-center">
-                                <h5 style="font-size: 0.85rem;">Budgets</h5>
-                                <a href="{{ url_for('budget.index') }}" class="card-more-link" style="font-size: 0.68rem;">Set Limit</a>
-                            </div>
-                            <div class="d-flex flex-column gap-2">
-                                {% if category_summary %}
-                                    {% for cat, amount in category_summary.items() %}
-                                        {% if loop.index <= 2 %}
-                                            {% set limit = 25000 %}
-                                            {% set raw_utilization = (amount / limit * 100) %}
-                                            {% set utilization = 100 if raw_utilization > 100 else raw_utilization %}
-                                            <div class="small">
-                                                <div class="d-flex justify-content-between mb-0.5 text-secondary" style="font-size: 0.7rem;">
-                                                    <span class="fw-bold text-dark text-truncate" style="max-width: 80px;">{{ cat }}</span>
-                                                    <span>{{ utilization | int }}%</span>
-                                                </div>
-                                                <div class="progress" style="height: 5px; background-color: rgba(0,0,0,0.03); border-radius: 5px;">
-                                                    <div class="progress-bar" role="progressbar" style="width: {{ utilization }}%; background: linear-gradient(90deg, var(--gold-yellow), var(--amber));"></div>
-                                                </div>
-                                            </div>
-                                        {% endif %}
-                                    {% endfor %}
+    <!-- SECTION 4: RECENT TRANSACTIONS (Clean Apple Wallet style List) -->
+    <section class="apple-section apple-transactions-section animate-fade-in" style="animation-delay: 0.3s;">
+        <div class="apple-glass-card">
+            <div class="apple-card-header">
+                <h3 class="apple-section-title">Recent Transactions</h3>
+                <a href="{{ url_for('income.index') }}" class="apple-text-link">View All <i class="bi bi-chevron-right"></i></a>
+            </div>
+            <div class="apple-list-wrapper">
+                {% if recent_transactions %}
+                    {% for tx in recent_transactions %}
+                        <div class="apple-list-item">
+                            <!-- Icon / Merchant Circle -->
+                            <div class="apple-merchant-icon-wrap {% if tx.type == 'income' %}income-bg{% else %}expense-bg{% endif %}">
+                                {% if tx.type == 'income' %}
+                                    <i class="bi bi-arrow-up-right"></i>
                                 {% else %}
-                                    <div class="text-center text-muted small py-3" style="font-size: 0.75rem;">No budgets tracked</div>
+                                    {% if 'food' in tx.source_or_category.lower() or 'dine' in tx.source_or_category.lower() %}
+                                        <i class="bi bi-egg-fried"></i>
+                                    {% elif 'rent' in tx.source_or_category.lower() or 'house' in tx.source_or_category.lower() %}
+                                        <i class="bi bi-house-door"></i>
+                                    {% elif 'transport' in tx.source_or_category.lower() or 'cab' in tx.source_or_category.lower() %}
+                                        <i class="bi bi-car-front"></i>
+                                    {% else %}
+                                        <i class="bi bi-arrow-down-left"></i>
+                                    {% endif %}
                                 {% endif %}
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Savings Goal rings -->
-                    <div class="col-md-4 d-flex flex-column justify-content-between" style="border-right: 1px solid rgba(234, 179, 8, 0.15); padding-left: 0.75rem; padding-right: 0.75rem;">
-                        <div>
-                            <div class="card-header-custom d-flex justify-content-between align-items-center">
-                                <h5 style="font-size: 0.85rem;">Savings Goals</h5>
-                                <a href="{{ url_for('savings.index') }}" class="card-more-link" style="font-size: 0.68rem;">View More</a>
+                            <!-- Merchant Name & Category Info -->
+                            <div class="apple-merchant-details text-truncate">
+                                <span class="apple-merchant-name text-truncate">{{ tx.source_or_category }}</span>
+                                <span class="apple-merchant-category text-truncate">{{ tx.description or 'No description' }}</span>
                             </div>
-                            <div class="d-flex flex-column gap-2">
-                                {% if savings_goals %}
-                                    {% for item in savings_goals[:2] %}
-                                        {% set pct = (item.current_amount / item.target_amount * 100) if item.target_amount > 0 else 0 %}
-                                        {% set display_pct = 100 if pct > 100 else pct %}
-                                        <div class="d-flex justify-content-between align-items-center" style="background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(234, 179, 8, 0.15); border-radius: 12px; padding: 0.35rem 0.65rem;">
-                                            <div class="d-flex flex-column text-truncate" style="max-width: 75%;">
-                                                <span class="fw-bold text-dark text-truncate" style="font-size: 0.75rem;">{{ item.goal_name }}</span>
-                                                <span class="text-secondary" style="font-size: 0.62rem;">Saved: ₹{{ "{:,.0f}".format(item.current_amount) }}</span>
-                                            </div>
-                                            <svg viewBox="0 0 36 36" class="circular-chart" style="width: 28px; height: 28px;">
-                                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                                <path class="circle" stroke-dasharray="{{ display_pct }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                                <text x="18" y="20.35" class="percentage" style="font-size: 0.65rem;">{{ pct | round(0) | int }}%</text>
-                                            </svg>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="text-center text-muted small py-3" style="font-size: 0.75rem;">No savings goals set</div>
-                                {% endif %}
+                            <!-- Date -->
+                            <div class="apple-item-date">
+                                {{ tx.date.strftime('%b %d, %Y') }}
+                            </div>
+                            <!-- Status Pill -->
+                            <div class="apple-item-status">
+                                <span class="apple-status-badge badge-{{ tx.type }}">{{ tx.type }}</span>
+                            </div>
+                            <!-- Amount -->
+                            <div class="apple-item-amount {% if tx.type == 'income' %}income-text{% else %}expense-text{% endif %}">
+                                {% if tx.type == 'income' %}+{% else %}-{% endif %}₹{{ "{:,.2f}".format(tx.amount) }}
                             </div>
                         </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="apple-empty-state py-5">
+                        <i class="bi bi-wallet2"></i>
+                        <p>No recent activities logged</p>
                     </div>
-
-                    <!-- Health Score Dial -->
-                    <div class="col-md-4 d-flex flex-column justify-content-center" style="padding-left: 0.75rem;">
-                        {% set health_score = 50 %}
-                        {% if total_income > 0 %}
-                            {% set savings_pct = ((total_income - total_expense) / total_income * 100) | int %}
-                            {% if savings_pct > 40 %}
-                                {% set health_score = 92 %}
-                            {% elif savings_pct > 20 %}
-                                {% set health_score = 81 %}
-                            {% elif savings_pct > 0 %}
-                                {% set health_score = 65 %}
-                            {% else %}
-                                {% set health_score = 42 %}
-                            {% endif %}
-                        {% endif %}
-                        <div class="health-gauge-card">
-                            <span class="fw-bold text-dark d-block mb-1" style="font-size: 0.85rem;">Financial Health</span>
-                            <div class="health-gauge-wrapper">
-                                <svg viewBox="0 0 100 55" class="health-gauge-chart">
-                                    <defs>
-                                        <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                            <stop offset="0%" stop-color="#ef4444" />
-                                            <stop offset="50%" stop-color="#f59e0b" />
-                                            <stop offset="100%" stop-color="#10b981" />
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M 15 50 A 35 35 0 0 1 85 50" fill="none" stroke="rgba(234, 179, 8, 0.15)" stroke-width="7" stroke-linecap="round" />
-                                    <path d="M 15 50 A 35 35 0 0 1 85 50" fill="none" stroke="url(#gaugeGrad)" stroke-width="7" stroke-linecap="round"
-                                          stroke-dasharray="110" stroke-dashoffset="{{ 110 - (health_score / 100 * 110) }}" />
-                                </svg>
-                                <div class="health-score-val">{{ health_score }}</div>
-                            </div>
-                            <span class="health-score-lbl mt-1" style="font-size: 0.65rem;">
-                                {% if health_score >= 90 %}Excellent{% elif health_score >= 80 %}Good{% elif health_score >= 60 %}Fair{% else %}Needs Attention{% endif %}
-                            </span>
-                        </div>
-                    </div>
-
-                </div>
+                {% endif %}
             </div>
         </div>
+    </section>
 
-        <!-- Right Column: Recent Transactions (30%) -->
-        <div class="col-lg-4" style="height: 100%;">
-            <div class="dashboard-glass-card d-flex flex-column h-100">
-                <div class="card-header-custom d-flex justify-content-between align-items-center">
-                    <h5>Recent Activity</h5>
-                    <a href="{{ url_for('income.index') }}" class="card-more-link">View All</a>
+    <!-- SECTION 5: GOALS, BUDGET & SCORE (Three elegant columns / cards side by side) -->
+    <section class="apple-row apple-widgets-row animate-fade-in" style="animation-delay: 0.4s;">
+        <!-- Savings Goals -->
+        <div class="apple-col-3">
+            <div class="apple-glass-card h-100">
+                <div class="apple-card-header mb-3">
+                    <h3 class="apple-section-title" style="font-size: 1.15rem;">Savings Goals</h3>
+                    <a href="{{ url_for('savings.index') }}" class="apple-text-link">More <i class="bi bi-chevron-right"></i></a>
                 </div>
-                <div class="flex-grow-1 overflow-y-auto scrollbar-hidden" style="min-height: 0;">
-                    <div class="d-flex flex-column gap-1">
-                        {% if recent_transactions %}
-                            {% for tx in recent_transactions %}
-                                <div class="d-flex justify-content-between align-items-center py-1.5 border-bottom border-light-subtle">
-                                    <div class="d-flex align-items-center gap-2 text-truncate" style="max-width: 70%;">
-                                        {% if tx.type == 'income' %}
-                                            <div class="bottom-item-icon text-success" style="background-color: rgba(16, 185, 129, 0.1); width: 28px; height: 28px; font-size: 0.75rem;"><i class="bi bi-arrow-up-right"></i></div>
-                                        {% else %}
-                                            <div class="bottom-item-icon text-danger" style="background-color: rgba(239, 68, 68, 0.1); width: 28px; height: 28px; font-size: 0.75rem;"><i class="bi bi-arrow-down-left"></i></div>
-                                        {% endif %}
-                                        <div class="d-flex flex-column text-truncate">
-                                            <span class="fw-bold text-dark text-truncate" style="font-size: 0.78rem; line-height: 1.2;">{{ tx.source_or_category }}</span>
-                                            <span class="text-secondary" style="font-size: 0.62rem;">{{ tx.date.strftime('%b %d, %Y') }}</span>
-                                        </div>
-                                    </div>
-                                    <span class="fw-bold {% if tx.type == 'income' %}text-success{% else %}text-danger{% endif %}" style="font-size: 0.8rem;">
-                                        {% if tx.type == 'income' %}+{% else %}-{% endif %}₹{{ "{:,.0f}".format(tx.amount) }}
-                                    </span>
+                <div class="apple-widget-content scrollbar-hidden">
+                    {% if savings_goals %}
+                        {% for item in savings_goals[:2] %}
+                            {% set pct = (item.current_amount / item.target_amount * 100) if item.target_amount > 0 else 0 %}
+                            {% set display_pct = 100 if pct > 100 else pct %}
+                            <div class="apple-goal-row mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="apple-widget-lbl font-weight-bold">{{ item.goal_name }}</span>
+                                    <span class="apple-widget-val">{{ pct | round(0) | int }}%</span>
                                 </div>
-                            {% endfor %}
-                        {% else %}
-                            <div class="text-center text-muted small py-4">No transactions logged yet.</div>
-                        {% endif %}
-                    </div>
+                                <div class="apple-progress-bar-wrap">
+                                    <div class="apple-progress-bar" style="width: {{ display_pct }}%;"></div>
+                                </div>
+                                <span class="apple-progress-subtitle mt-1">₹{{ "{:,.0f}".format(item.current_amount) }} of ₹{{ "{:,.0f}".format(item.target_amount) }}</span>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="apple-widget-empty">No savings goals tracked</p>
+                    {% endif %}
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- 5. Bottom Row (Row 4) -->
-    <div class="dashboard-row-bottom" style="animation: slideUpFadeIn 1.2s ease-out both;">
-        <div class="bottom-grid-panel">
-            
-            <!-- Col 1: Upcoming Bills -->
-            <div class="bottom-item-card">
-                <div class="bottom-item-icon"><i class="bi bi-calendar-event"></i></div>
-                <div class="bottom-item-details">
-                    <span class="bottom-item-title">Spotify Premium</span>
-                    <span class="bottom-item-val">Due in 4 days • ₹179</span>
+        <!-- Budget Progress -->
+        <div class="apple-col-3">
+            <div class="apple-glass-card h-100">
+                <div class="apple-card-header mb-3">
+                    <h3 class="apple-section-title" style="font-size: 1.15rem;">Budget Status</h3>
+                    <a href="{{ url_for('budget.index') }}" class="apple-text-link">Manage <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="apple-widget-content scrollbar-hidden">
+                    {% if category_summary %}
+                        {% for cat, amount in category_summary.items() %}
+                            {% if loop.index <= 2 %}
+                                {% set limit = 25000 %}
+                                {% set utilization = (amount / limit * 100) %}
+                                {% set display_util = 100 if utilization > 100 else utilization %}
+                                <div class="apple-goal-row mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="apple-widget-lbl font-weight-bold">{{ cat }}</span>
+                                        <span class="apple-widget-val">{{ utilization | int }}% spent</span>
+                                    </div>
+                                    <div class="apple-progress-bar-wrap bg-light-subtle">
+                                        <div class="apple-progress-bar" style="width: {{ display_util }}%; background: linear-gradient(90deg, #F59E0B, #EAB308);"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p class="apple-widget-empty">No budgets active</p>
+                    {% endif %}
                 </div>
             </div>
+        </div>
 
-            <!-- Col 2: Monthly Goal Progress -->
-            <div class="bottom-item-card">
-                <div class="bottom-item-icon"><i class="bi bi-piggy-bank"></i></div>
-                <div class="bottom-item-details">
-                    <span class="bottom-item-title">
-                        {% if savings_goals %}
-                            Goal: {{ savings_goals[0].goal_name }}
-                        {% else %}
-                            Monthly Savings
-                        {% endif %}
-                    </span>
-                    <span class="bottom-item-val">
-                        {% if savings_goals %}
-                            {% set pct = (savings_goals[0].current_amount / savings_goals[0].target_amount * 100) if savings_goals[0].target_amount > 0 else 0 %}
-                            Progress: {{ pct | round(0) | int }}% saved
-                        {% else %}
-                            Goal achieved: 65%
-                        {% endif %}
-                    </span>
+        <!-- Financial Health Score -->
+        <div class="apple-col-3">
+            <div class="apple-glass-card h-100 d-flex flex-column justify-content-between">
+                <div class="apple-card-header">
+                    <h3 class="apple-section-title" style="font-size: 1.15rem;">Financial Health</h3>
+                </div>
+                {% set health_score = 50 %}
+                {% if total_income > 0 %}
+                    {% set savings_pct = ((total_income - total_expense) / total_income * 100) | int %}
+                    {% if savings_pct > 40 %}
+                        {% set health_score = 92 %}
+                    {% elif savings_pct > 20 %}
+                        {% set health_score = 81 %}
+                    {% elif savings_pct > 0 %}
+                        {% set health_score = 65 %}
+                    {% else %}
+                        {% set health_score = 42 %}
+                    {% endif %}
+                {% endif %}
+                <div class="apple-gauge-widget">
+                    <div class="apple-gauge-score-value">{{ health_score }}</div>
+                    <div class="apple-gauge-subtitle">
+                        {% if health_score >= 90 %}Excellent{% elif health_score >= 80 %}Good{% elif health_score >= 60 %}Fair{% else %}Needs Attention{% endif %}
+                    </div>
+                </div>
+                <div class="apple-gauge-bar-wrap">
+                    <div class="apple-gauge-bar" style="width: {{ health_score }}%;"></div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Col 3: Top Category -->
-            <div class="bottom-item-card">
-                <div class="bottom-item-icon"><i class="bi bi-tag"></i></div>
-                <div class="bottom-item-details">
+    <!-- SECTION 6: COMPACT BOTTOM INFO ROWS -->
+    <footer class="apple-footer-row animate-fade-in" style="animation-delay: 0.5s;">
+        <!-- Upcoming Bills -->
+        <div class="apple-footer-card">
+            <div class="apple-footer-icon"><i class="bi bi-calendar-event"></i></div>
+            <div class="apple-footer-body">
+                <span class="apple-footer-title">Upcoming Bill</span>
+                <span class="apple-footer-desc">Spotify Premium • In 4 days • ₹179</span>
+            </div>
+        </div>
+
+        <!-- Top Spending -->
+        <div class="apple-footer-card">
+            <div class="apple-footer-icon"><i class="bi bi-tag"></i></div>
+            <div class="apple-footer-body">
+                <span class="apple-footer-title">Top Category</span>
+                <span class="apple-footer-desc">
                     {% set ns = namespace(max_val=0, max_cat='') %}
                     {% for cat, val in category_summary.items() %}
                         {% if val > ns.max_val %}
@@ -419,28 +253,24 @@
                             {% set ns.max_cat = cat %}
                         {% endif %}
                     {% endfor %}
-                    <span class="bottom-item-title">Top Spending Category</span>
-                    <span class="bottom-item-val">
-                        {% if ns.max_cat %}
-                            {{ ns.max_cat }} • ₹{{ "{:,.0f}".format(ns.max_val) }}
-                        {% else %}
-                            No expenses logged
-                        {% endif %}
-                    </span>
-                </div>
+                    {% if ns.max_cat %}
+                        {{ ns.max_cat }} (₹{{ "{:,.0f}".format(ns.max_val) }})
+                    {% else %}
+                        No logged expenses
+                    {% endif %}
+                </span>
             </div>
-
-            <!-- Col 4: Quick Insights -->
-            <div class="bottom-item-card">
-                <div class="bottom-item-icon"><i class="bi bi-lightning-charge"></i></div>
-                <div class="bottom-item-details">
-                    <span class="bottom-item-title">Quick Financial Insight</span>
-                    <span class="bottom-item-val" style="cursor: help;" title="Your savings rate is 12% higher than average this month. Keep it up!">Savings rate is up 12% vs last month.</span>
-                </div>
-            </div>
-
         </div>
-    </div>
+
+        <!-- Smart Insight -->
+        <div class="apple-footer-card">
+            <div class="apple-footer-icon"><i class="bi bi-lightning-charge"></i></div>
+            <div class="apple-footer-body">
+                <span class="apple-footer-title">Smart Insight</span>
+                <span class="apple-footer-desc">Your monthly savings rate is 12% higher than average.</span>
+            </div>
+        </div>
+    </footer>
 
 </div>
 {% endblock %}
@@ -456,13 +286,13 @@
 
     document.addEventListener("DOMContentLoaded", () => {
         const ctxFlow = document.getElementById('incomeExpenseChart').getContext('2d');
-        const gradInc = ctxFlow.createLinearGradient(0, 0, 0, 200);
-        gradInc.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+        const gradInc = ctxFlow.createLinearGradient(0, 0, 0, 180);
+        gradInc.addColorStop(0, 'rgba(16, 185, 129, 0.15)');
         gradInc.addColorStop(1, 'rgba(16, 185, 129, 0)');
 
-        const gradExp = ctxFlow.createLinearGradient(0, 0, 0, 200);
-        gradExp.addColorStop(0, 'rgba(239, 68, 68, 0.22)');
-        gradExp.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        const gradExp = ctxFlow.createLinearGradient(0, 0, 0, 180);
+        gradExp.addColorStop(0, 'rgba(234, 179, 8, 0.15)');
+        gradExp.addColorStop(1, 'rgba(234, 179, 8, 0)');
 
         new Chart(ctxFlow, {
             type: 'line',
@@ -475,21 +305,23 @@
                         borderColor: '#10b981',
                         backgroundColor: gradInc,
                         fill: true,
-                        tension: 0.4,
+                        tension: 0.42,
                         borderWidth: 3,
-                        pointRadius: 3,
+                        pointRadius: 0,
+                        hoverRadius: 5,
                         pointBackgroundColor: '#10b981'
                     },
                     {
                         label: 'Expense flow',
                         data: [window.chartData.totalExpense * 0.25, window.chartData.totalExpense * 0.55, window.chartData.totalExpense * 0.85, window.chartData.totalExpense],
-                        borderColor: '#ef4444',
+                        borderColor: '#EAB308',
                         backgroundColor: gradExp,
                         fill: true,
-                        tension: 0.4,
+                        tension: 0.42,
                         borderWidth: 3,
-                        pointRadius: 3,
-                        pointBackgroundColor: '#ef4444'
+                        pointRadius: 0,
+                        hoverRadius: 5,
+                        pointBackgroundColor: '#EAB308'
                     }
                 ]
             },
@@ -502,26 +334,29 @@
                         position: 'top',
                         align: 'end',
                         labels: {
-                            boxWidth: 8,
+                            boxWidth: 6,
+                            usePointStyle: true,
                             color: '#475569',
-                            font: { family: 'Outfit', size: 10, weight: 'semibold' }
+                            font: { family: 'Outfit', size: 11, weight: 'semibold' }
                         }
                     }
                 },
                 scales: {
                     y: {
-                        grid: { color: 'rgba(234, 179, 8, 0.05)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.02)' },
+                        border: { display: false },
                         ticks: {
                             color: '#64748b',
-                            font: { family: 'Outfit', size: 9 },
+                            font: { family: 'Outfit', size: 10 },
                             callback: value => '₹' + value.toLocaleString()
                         }
                     },
                     x: {
                         grid: { display: false },
+                        border: { display: false },
                         ticks: {
                             color: '#64748b',
-                            font: { family: 'Outfit', size: 9 }
+                            font: { family: 'Outfit', size: 10 }
                         }
                     }
                 }
@@ -548,7 +383,7 @@
                             '#EAB308', // Luxury gold
                             '#F97316'  // Soft orange
                         ],
-                        borderWidth: 1.5,
+                        borderWidth: 2,
                         borderColor: '#ffffff'
                     }]
                 },
@@ -557,15 +392,16 @@
                     maintainAspectRatio: false,
                     plugins: {
                         legend: {
-                            position: 'right',
+                            position: 'bottom',
                             labels: {
-                                boxWidth: 8,
+                                boxWidth: 6,
+                                usePointStyle: true,
                                 color: '#475569',
-                                font: { family: 'Outfit', size: 9, weight: 'semibold' }
+                                font: { family: 'Outfit', size: 10, weight: 'semibold' }
                             }
                         }
                     },
-                    cutout: '70%'
+                    cutout: '76%'
                 }
             });
         }
