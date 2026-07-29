@@ -20,141 +20,166 @@
         </div>
     </div>
 
-    <!-- 2. Summary Cards (Row 1) -->
+    <!-- 2. Summary Cards (Row 1) - Refined Layout -->
     <div class="dashboard-row-metrics row row-cols-1 row-cols-md-3 row-cols-lg-5 g-2" style="animation: slideUpFadeIn 0.9s ease-out both;">
         
         <!-- Stat Card: Total Balance -->
         <div class="col">
-            <div class="dashboard-glass-card py-2 px-3 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="d-flex flex-column">
-                        <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Balance</span>
-                        <h4 class="fw-bold mb-0 text-dark" style="font-size: 1.35rem; margin-top: 0.25rem;">₹{{ "{:,.0f}".format(net_savings) }}</h4>
-                    </div>
-                    <div class="bottom-item-icon" style="width: 28px; height: 28px; font-size: 0.85rem;"><i class="bi bi-cash-coin"></i></div>
+            <div class="dashboard-glass-card py-2.5 px-3 d-flex flex-column justify-content-between h-100">
+                <!-- Top: Title + Icon -->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Balance</span>
+                    <div class="bottom-item-icon" style="width: 26px; height: 26px; font-size: 0.8rem; margin: 0;"><i class="bi bi-cash-coin"></i></div>
                 </div>
-                <div class="d-flex justify-content-between align-items-center mt-2">
+                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
+                <div class="d-flex justify-content-between align-items-center my-1">
+                    <h4 class="fw-bold mb-0 text-dark" style="font-size: 1.3rem;">₹{{ "{:,.0f}".format(net_savings) }}</h4>
+                    <div style="width: 70px; height: 26px; flex-shrink: 0;">
+                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                            <path d="M0,25 Q15,5 30,20 T60,10 T90,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad1)" opacity="0.08"/>
+                            <path d="M0,25 Q15,5 30,20 T60,10 T90,5 L100,2" stroke="var(--amber)" stroke-width="2.5" fill="none"/>
+                            <defs>
+                                <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="var(--amber)"/>
+                                    <stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Bottom: Percentage Change (left) + View Button (right) -->
+                <div class="d-flex justify-content-between align-items-center mt-1">
                     <span class="fw-bold text-success" style="font-size: 0.68rem;"><i class="bi bi-arrow-up-short"></i> +8.4%</span>
-                    <svg viewBox="0 0 100 30" style="width: 50px; height: 16px;">
-                        <path d="M0,25 Q15,5 30,20 T60,10 T90,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad1)" opacity="0.08"/>
-                        <path d="M0,25 Q15,5 30,20 T60,10 T90,5 L100,2" stroke="var(--amber)" stroke-width="2.5" fill="none"/>
-                        <defs>
-                            <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="var(--amber)"/>
-                                <stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                    <a href="{{ url_for('savings.index') }}" class="card-more-link" style="font-size: 0.65rem;">View</a>
+                    <a href="{{ url_for('savings.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 0.68rem;">View <i class="bi bi-arrow-right-short"></i></a>
                 </div>
             </div>
         </div>
 
         <!-- Stat Card: Income -->
         <div class="col">
-            <div class="dashboard-glass-card py-2 px-3 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="d-flex flex-column">
-                        <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Income</span>
-                        <h4 class="fw-bold mb-0 text-success" style="font-size: 1.35rem; margin-top: 0.25rem;">₹{{ "{:,.0f}".format(total_income) }}</h4>
-                    </div>
-                    <div class="bottom-item-icon text-success" style="background-color: rgba(16, 185, 129, 0.1); width: 28px; height: 28px; font-size: 0.85rem;"><i class="bi bi-graph-up-arrow"></i></div>
+            <div class="dashboard-glass-card py-2.5 px-3 d-flex flex-column justify-content-between h-100">
+                <!-- Top: Title + Icon -->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Income</span>
+                    <div class="bottom-item-icon text-success" style="background-color: rgba(16, 185, 129, 0.1); width: 26px; height: 26px; font-size: 0.8rem; margin: 0;"><i class="bi bi-graph-up-arrow"></i></div>
                 </div>
-                <div class="d-flex justify-content-between align-items-center mt-2">
+                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
+                <div class="d-flex justify-content-between align-items-center my-1">
+                    <h4 class="fw-bold mb-0 text-success" style="font-size: 1.3rem;">₹{{ "{:,.0f}".format(total_income) }}</h4>
+                    <div style="width: 70px; height: 26px; flex-shrink: 0;">
+                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                            <path d="M0,25 Q20,10 40,25 T80,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad2)" opacity="0.08"/>
+                            <path d="M0,25 Q20,10 40,25 T80,5 L100,2" stroke="#10b981" stroke-width="2.5" fill="none"/>
+                            <defs>
+                                <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#10b981"/>
+                                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Bottom: Percentage Change (left) + View Button (right) -->
+                <div class="d-flex justify-content-between align-items-center mt-1">
                     <span class="fw-bold text-success" style="font-size: 0.68rem;"><i class="bi bi-arrow-up-short"></i> +12.1%</span>
-                    <svg viewBox="0 0 100 30" style="width: 50px; height: 16px;">
-                        <path d="M0,25 Q20,10 40,25 T80,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad2)" opacity="0.08"/>
-                        <path d="M0,25 Q20,10 40,25 T80,5 L100,2" stroke="#10b981" stroke-width="2.5" fill="none"/>
-                        <defs>
-                            <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#10b981"/>
-                                <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                    <a href="{{ url_for('income.index') }}" class="card-more-link" style="font-size: 0.65rem;">View</a>
+                    <a href="{{ url_for('income.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 0.68rem;">View <i class="bi bi-arrow-right-short"></i></a>
                 </div>
             </div>
         </div>
 
         <!-- Stat Card: Expenses -->
         <div class="col">
-            <div class="dashboard-glass-card py-2 px-3 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="d-flex flex-column">
-                        <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Expense</span>
-                        <h4 class="fw-bold mb-0 text-danger" style="font-size: 1.35rem; margin-top: 0.25rem;">₹{{ "{:,.0f}".format(total_expense) }}</h4>
-                    </div>
-                    <div class="bottom-item-icon text-danger" style="background-color: rgba(239, 68, 68, 0.1); width: 28px; height: 28px; font-size: 0.85rem;"><i class="bi bi-graph-down-arrow"></i></div>
+            <div class="dashboard-glass-card py-2.5 px-3 d-flex flex-column justify-content-between h-100">
+                <!-- Top: Title + Icon -->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Expense</span>
+                    <div class="bottom-item-icon text-danger" style="background-color: rgba(239, 68, 68, 0.1); width: 26px; height: 26px; font-size: 0.8rem; margin: 0;"><i class="bi bi-graph-down-arrow"></i></div>
                 </div>
-                <div class="d-flex justify-content-between align-items-center mt-2">
+                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
+                <div class="d-flex justify-content-between align-items-center my-1">
+                    <h4 class="fw-bold mb-0 text-danger" style="font-size: 1.3rem;">₹{{ "{:,.0f}".format(total_expense) }}</h4>
+                    <div style="width: 70px; height: 26px; flex-shrink: 0;">
+                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                            <path d="M0,5 Q30,10 50,5 T80,25 L100,28 L100,30 L0,30 Z" fill="url(#sparkGrad3)" opacity="0.08"/>
+                            <path d="M0,5 Q30,10 50,5 T80,25 L100,28" stroke="#ef4444" stroke-width="2.5" fill="none"/>
+                            <defs>
+                                <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ef4444"/>
+                                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Bottom: Percentage Change (left) + View Button (right) -->
+                <div class="d-flex justify-content-between align-items-center mt-1">
                     <span class="fw-bold text-danger" style="font-size: 0.68rem;"><i class="bi bi-arrow-down-short"></i> -4.2%</span>
-                    <svg viewBox="0 0 100 30" style="width: 50px; height: 16px;">
-                        <path d="M0,5 Q30,10 50,5 T80,25 L100,28 L100,30 L0,30 Z" fill="url(#sparkGrad3)" opacity="0.08"/>
-                        <path d="M0,5 Q30,10 50,5 T80,25 L100,28" stroke="#ef4444" stroke-width="2.5" fill="none"/>
-                        <defs>
-                            <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#ef4444"/>
-                                <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                    <a href="{{ url_for('income.index') }}" class="card-more-link" style="font-size: 0.65rem;">View</a>
+                    <a href="{{ url_for('income.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 0.68rem;">View <i class="bi bi-arrow-right-short"></i></a>
                 </div>
             </div>
         </div>
 
         <!-- Stat Card: Savings -->
         <div class="col">
-            <div class="dashboard-glass-card py-2 px-3 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="d-flex flex-column">
-                        <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Savings</span>
-                        {% set total_savings = savings_goals | map(attribute='current_amount') | sum %}
-                        <h4 class="fw-bold mb-0 text-dark" style="font-size: 1.35rem; margin-top: 0.25rem;">₹{{ "{:,.0f}".format(total_savings) }}</h4>
-                    </div>
-                    <div class="bottom-item-icon" style="width: 28px; height: 28px; font-size: 0.85rem;"><i class="bi bi-piggy-bank"></i></div>
+            <div class="dashboard-glass-card py-2.5 px-3 d-flex flex-column justify-content-between h-100">
+                <!-- Top: Title + Icon -->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Total Savings</span>
+                    <div class="bottom-item-icon" style="width: 26px; height: 26px; font-size: 0.8rem; margin: 0;"><i class="bi bi-piggy-bank"></i></div>
                 </div>
-                <div class="d-flex justify-content-between align-items-center mt-2">
+                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
+                <div class="d-flex justify-content-between align-items-center my-1">
+                    {% set total_savings = savings_goals | map(attribute='current_amount') | sum %}
+                    <h4 class="fw-bold mb-0 text-dark" style="font-size: 1.3rem;">₹{{ "{:,.0f}".format(total_savings) }}</h4>
+                    <div style="width: 70px; height: 26px; flex-shrink: 0;">
+                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                            <path d="M0,25 Q15,15 40,25 T75,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad4)" opacity="0.08"/>
+                            <path d="M0,25 Q15,15 40,25 T75,5 L100,2" stroke="var(--gold-orange)" stroke-width="2.5" fill="none"/>
+                            <defs>
+                                <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="var(--gold-orange)"/>
+                                    <stop offset="100%" stop-color="var(--gold-orange)" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Bottom: Percentage Change (left) + View Button (right) -->
+                <div class="d-flex justify-content-between align-items-center mt-1">
                     <span class="fw-bold text-success" style="font-size: 0.68rem;"><i class="bi bi-arrow-up-short"></i> +14.6%</span>
-                    <svg viewBox="0 0 100 30" style="width: 50px; height: 16px;">
-                        <path d="M0,25 Q15,15 40,25 T75,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad4)" opacity="0.08"/>
-                        <path d="M0,25 Q15,15 40,25 T75,5 L100,2" stroke="var(--gold-orange)" stroke-width="2.5" fill="none"/>
-                        <defs>
-                            <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="var(--gold-orange)"/>
-                                <stop offset="100%" stop-color="var(--gold-orange)" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                    <a href="{{ url_for('savings.index') }}" class="card-more-link" style="font-size: 0.65rem;">View</a>
+                    <a href="{{ url_for('savings.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 0.68rem;">View <i class="bi bi-arrow-right-short"></i></a>
                 </div>
             </div>
         </div>
 
         <!-- Stat Card: Investments -->
         <div class="col">
-            <div class="dashboard-glass-card py-2 px-3 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="d-flex flex-column">
-                        <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Investments</span>
-                        <h4 class="fw-bold mb-0" style="color: #06b6d4; font-size: 1.35rem; margin-top: 0.25rem;">₹72,400</h4>
-                    </div>
-                    <div class="bottom-item-icon text-info" style="background-color: rgba(6, 182, 212, 0.1); width: 28px; height: 28px; font-size: 0.85rem;"><i class="bi bi-award"></i></div>
+            <div class="dashboard-glass-card py-2.5 px-3 d-flex flex-column justify-content-between h-100">
+                <!-- Top: Title + Icon -->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-secondary" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">Investments</span>
+                    <div class="bottom-item-icon text-info" style="background-color: rgba(6, 182, 212, 0.1); width: 26px; height: 26px; font-size: 0.8rem; margin: 0;"><i class="bi bi-award"></i></div>
                 </div>
-                <div class="d-flex justify-content-between align-items-center mt-2">
+                <!-- Middle: Large Amount (left) + Sparkline Chart (right) -->
+                <div class="d-flex justify-content-between align-items-center my-1">
+                    <h4 class="fw-bold mb-0" style="color: #06b6d4; font-size: 1.3rem;">₹72,400</h4>
+                    <div style="width: 70px; height: 26px; flex-shrink: 0;">
+                        <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                            <path d="M0,25 Q25,20 50,10 T85,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad5)" opacity="0.08"/>
+                            <path d="M0,25 Q25,20 50,10 T85,5 L100,2" stroke="#06b6d4" stroke-width="2.5" fill="none"/>
+                            <defs>
+                                <linearGradient id="sparkGrad5" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#06b6d4"/>
+                                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Bottom: Percentage Change (left) + View Button (right) -->
+                <div class="d-flex justify-content-between align-items-center mt-1">
                     <span class="fw-bold text-success" style="font-size: 0.68rem;"><i class="bi bi-arrow-up-short"></i> +18.2%</span>
-                    <svg viewBox="0 0 100 30" style="width: 50px; height: 16px;">
-                        <path d="M0,25 Q25,20 50,10 T85,5 L100,2 L100,30 L0,30 Z" fill="url(#sparkGrad5)" opacity="0.08"/>
-                        <path d="M0,25 Q25,20 50,10 T85,5 L100,2" stroke="#06b6d4" stroke-width="2.5" fill="none"/>
-                        <defs>
-                            <linearGradient id="sparkGrad5" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#06b6d4"/>
-                                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                    <a href="{{ url_for('savings.index') }}" class="card-more-link" style="font-size: 0.65rem;">View</a>
+                    <a href="{{ url_for('savings.index') }}" class="card-more-link d-flex align-items-center gap-0.5" style="font-size: 0.68rem;">View <i class="bi bi-arrow-right-short"></i></a>
                 </div>
             </div>
         </div>
