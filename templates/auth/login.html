@@ -1235,12 +1235,12 @@
                     {% endif %}
                 {% endwith %}
 
-                <form method="POST" action="" class="d-flex flex-column gap-3 w-100">
+                <form method="POST" action="" class="d-flex flex-column gap-3 w-100" autocomplete="on">
                     {{ form.hidden_tag() }}
 
                     <!-- Email Input Group with Floating Label inside form-floating -->
                     <div class="form-floating input-group-custom">
-                        {{ form.email(class="input-field-tag form-control", id="email", placeholder="name@domain.com") }}
+                        {{ form.email(class="input-field-tag form-control", id="email", placeholder="name@domain.com", autocomplete="email") }}
                         <label for="email">Email Address</label>
                         <span class="input-icon-decor"><i class="bi bi-envelope-open-fill"></i></span>
                         {% if form.email.errors %}
@@ -1252,7 +1252,7 @@
 
                     <!-- Password Input Group with Floating Label inside form-floating -->
                     <div class="form-floating input-group-custom">
-                        {{ form.password(class="input-field-tag form-control", id="password", placeholder="••••••••") }}
+                        {{ form.password(class="input-field-tag form-control", id="password", placeholder="••••••••", autocomplete="current-password") }}
                         <label for="password">Password</label>
                         <span class="input-icon-decor"><i class="bi bi-shield-lock-fill"></i></span>
                         <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility()" id="passwordToggler" title="Toggle password string visibility">
