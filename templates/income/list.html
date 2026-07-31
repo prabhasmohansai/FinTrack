@@ -1,13 +1,25 @@
 {% extends "base.html" %}
-{% block title %}Income Management{% endblock %}
+{% block title %}Transactions{% endblock %}
 
 {% block content %}
 <div class="card border-0 shadow-sm mb-4">
-    <div class="card-header border-0 bg-transparent py-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-        <h4 class="fw-bold mb-0 text-dark">Income Records</h4>
-        <div class="d-flex align-items-center gap-2">
-            <a href="{{ url_for('income.add') }}" class="apple-hero-pill-btn apple-hero-btn-income"><i class="bi bi-plus-lg"></i> Add Income</a>
-            <a href="{{ url_for('expense.add') }}" class="apple-hero-pill-btn apple-hero-btn-expense"><i class="bi bi-dash-lg"></i> Add Expense</a>
+    <div class="card-header border-0 bg-transparent py-3">
+        <!-- Page Title + Action Buttons Row -->
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+            <h4 class="fw-bold mb-0 text-dark">Transactions</h4>
+            <div class="d-flex align-items-center gap-2">
+                <a href="{{ url_for('income.add') }}" class="apple-hero-pill-btn apple-hero-btn-income"><i class="bi bi-plus-lg"></i> Add Income</a>
+                <a href="{{ url_for('expense.add') }}" class="apple-hero-pill-btn apple-hero-btn-expense"><i class="bi bi-dash-lg"></i> Add Expense</a>
+            </div>
+        </div>
+        <!-- Tab Switcher -->
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('income.index') }}" class="btn btn-sm fw-semibold px-4 py-2" style="border-radius: 9999px; background: #10B981; color: #fff; box-shadow: 0 3px 10px rgba(16,185,129,0.3);">
+                <i class="bi bi-arrow-down-circle-fill me-1"></i> Income
+            </a>
+            <a href="{{ url_for('expense.index') }}" class="btn btn-sm fw-semibold px-4 py-2" style="border-radius: 9999px; background: rgba(239,68,68,0.1); color: #EF4444; border: 1.5px solid rgba(239,68,68,0.3);">
+                <i class="bi bi-arrow-up-circle-fill me-1"></i> Expenses
+            </a>
         </div>
     </div>
     
