@@ -303,6 +303,53 @@ body {
     border-top: 1px solid rgba(234, 179, 8, 0.15);
 }
 
+/* Sidebar Quick Action Buttons */
+.sidebar-quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 1rem 0.75rem;
+    border-top: 1px solid rgba(234, 179, 8, 0.15);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.15);
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-qa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 42px;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: none;
+}
+
+.sidebar-qa-income {
+    background-color: #10B981;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+.sidebar-qa-income:hover {
+    background-color: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+}
+
+.sidebar-qa-expense {
+    background-color: #EF4444;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+.sidebar-qa-expense:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+}
+
 .logout-btn {
     display: flex;
     align-items: center;

@@ -260,6 +260,16 @@
                     </a>
                 </nav>
 
+                <!-- QUICK ACTIONS: Add Income / Add Expense -->
+                <div class="sidebar-quick-actions">
+                    <a href="{{ url_for('income.add') }}" class="sidebar-qa-btn sidebar-qa-income">
+                        <i class="bi bi-plus-lg"></i> Add Income
+                    </a>
+                    <a href="{{ url_for('expense.add') }}" class="sidebar-qa-btn sidebar-qa-expense">
+                        <i class="bi bi-dash-lg"></i> Add Expense
+                    </a>
+                </div>
+
                 <div class="sidebar-footer">
                     <a href="{{ url_for('auth.logout') }}" class="logout-btn">
                         <i class="bi bi-box-arrow-right"></i>
