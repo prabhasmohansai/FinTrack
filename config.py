@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
@@ -41,6 +42,16 @@ class Config:
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # Session Configuration
+    # Session & Cookie Configuration
     SESSION_COOKIE_HTTPONLY = True
-    SESSION_COOKIE_SECURE = bool(_IS_PRODUCTION)  # True on Render/Vercel/Railway/Heroku (HTTPS)
+    SESSION_COOKIE_SECURE = bool(_IS_PRODUCTION)   # True on cloud HTTPS, False locally
+    SESSION_COOKIE_SAMESITE = 'Lax'                # Prevent CSRF while allowing normal navigation
+
+    # Keep users logged in for 30 days when "Remember Me" is checked
+    REMEMBER_COOKIE_DURATION = timedelta(days=30)
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SECURE = bool(_IS_PRODUCTION)
+    REMEMBER_COOKIE_SAMESITE = 'Lax'
+
+    # Permanent session lifetime (if user doesn't check Remember Me, session lasts 1 day)
+    PERMANENT_SESSION_LIFETIME = timedelta(days=1)

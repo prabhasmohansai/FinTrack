@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request, session
 from flask_login import login_user, logout_user, current_user, login_required
 from models import db
 from models.user import User
@@ -14,14 +14,10 @@ def register():
     
     form = RegistrationForm()
     if form.validate_on_submit():
-        # Instantiate user
         user = User(username=form.username.data, email=form.email.data)
         user.set_password(form.password.data)
-        
-        # Commit to DB
         db.session.add(user)
         db.session.commit()
-        
         flash('Your account has been created! You can now log in.', 'success')
         return redirect(url_for('auth.login'))
         
@@ -37,6 +33,9 @@ def login():
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
         if user and user.check_password(form.password.data):
+            # Make session permanent so PERMANENT_SESSION_LIFETIME (1 day) applies
+            session.permanent = True
+            # If Remember Me is checked, remember cookie lasts 30 days
             login_user(user, remember=form.remember.data)
             next_page = request.args.get('next')
             flash(f'Welcome back, {user.username}!', 'success')
