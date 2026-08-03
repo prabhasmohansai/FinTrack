@@ -79,7 +79,9 @@ def create_app(config_class=Config):
                 
                 total_income = sum(inc.amount for inc in incomes)
                 total_expense = sum(exp.amount for exp in expenses)
-                net_savings = total_income - total_expense
+                total_saved = sum(float(g.current_amount) for g in savings_goals)
+                # Net Balance = Income - Expenses - Money set aside in Savings Goals
+                net_savings = total_income - total_expense - total_saved
                 
                 # Fetch unread notifications
                 notifications_db = Notification.query.filter_by(user_id=current_user.id, is_read=False)\
