@@ -21,6 +21,14 @@ def create_app(config_class=Config):
     bcrypt.init_app(app)
     login_manager.init_app(app)
     csrf.init_app(app)
+
+    # Add SSL connect args for PostgreSQL / Supabase
+    if not app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite'):
+        app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+            'connect_args': {'sslmode': 'require'},
+            'pool_pre_ping': True,   # Test connection before using from pool
+            'pool_recycle': 300,     # Recycle connections every 5 minutes
+        }
     
     # Setup login views
     login_manager.login_view = 'auth.login'

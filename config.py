@@ -28,6 +28,9 @@ def _get_database_uri():
         # Supabase / Heroku return 'postgres://' but SQLAlchemy needs 'postgresql://'
         if db_url.startswith('postgres://'):
             db_url = db_url.replace('postgres://', 'postgresql://', 1)
+        # Ensure SSL mode is set for Supabase (required)
+        if 'sslmode' not in db_url:
+            db_url += '?sslmode=require'
         return db_url
 
     # Local SQLite fallback
