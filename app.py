@@ -50,8 +50,13 @@ def create_app(config_class=Config):
     os.makedirs(app.instance_path, exist_ok=True)
     
     # Auto-create all tables on startup (works for both SQLite locally and PostgreSQL on Supabase)
-    with app.app_context():
-        db.create_all()
+    try:
+        with app.app_context():
+            db.create_all()
+    except Exception as e:
+        print(f"[WARNING] Could not create tables at startup: {e}")
+        print("[INFO] Tables will be created on first request if DB becomes available.")
+
     
     # Register blueprints
     from routes.auth import auth as auth_blueprint
