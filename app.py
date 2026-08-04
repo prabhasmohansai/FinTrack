@@ -37,10 +37,9 @@ def create_app(config_class=Config):
     # Create the instance folder path if it does not exist
     os.makedirs(app.instance_path, exist_ok=True)
     
-    # Automatically create tables for SQLite setup for immediate out-of-the-box local testing
-    if app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite:'):
-        with app.app_context():
-            db.create_all()
+    # Auto-create all tables on startup (works for both SQLite locally and PostgreSQL on Supabase)
+    with app.app_context():
+        db.create_all()
     
     # Register blueprints
     from routes.auth import auth as auth_blueprint

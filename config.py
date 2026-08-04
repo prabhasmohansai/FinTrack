@@ -16,43 +16,46 @@ _IS_PRODUCTION = any([
     os.getenv('DYNO'),  # Heroku
 ])
 
+def _get_database_uri():
+    """
+    Determine the database URI in order of priority:
+    1. DATABASE_URL env var (Supabase / PostgreSQL on Render) — persistent, preferred
+    2. SQLite fallback for local development
+    """
+    db_url = os.getenv('DATABASE_URL', '')
+
+    if db_url:
+        # Supabase / Heroku return 'postgres://' but SQLAlchemy needs 'postgresql://'
+        if db_url.startswith('postgres://'):
+            db_url = db_url.replace('postgres://', 'postgresql://', 1)
+        return db_url
+
+    # Local SQLite fallback
+    instance_dir = os.path.join(_BASE_DIR, 'instance')
+    os.makedirs(instance_dir, exist_ok=True)
+    db_path = os.path.join(instance_dir, 'expense_tracker.db')
+    return f'sqlite:///{db_path}'
+
+
 class Config:
     """Base config class."""
     SECRET_KEY = os.getenv('SECRET_KEY', 'dev_key_12345!@#')
 
-    # Database Configuration
-    MYSQL_USER = os.getenv('DB_USER', 'root')
-    MYSQL_PASSWORD = os.getenv('DB_PASSWORD', '')
-    MYSQL_HOST = os.getenv('DB_HOST', 'localhost')
-    MYSQL_PORT = os.getenv('DB_PORT', '3306')
-    MYSQL_DB = os.getenv('DB_NAME', 'expense_tracker')
-
-    MYSQL_DATABASE_URI = f"mysql+pymysql://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DB}"
-    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL', MYSQL_DATABASE_URI)
-
-    # SQLite fallback — /tmp on Vercel (read-only FS), absolute instance/ path everywhere else
-    if os.getenv('USE_SQLITE', 'true').lower() == 'true':
-        if os.getenv('VERCEL'):
-            _db_path = '/tmp/expense_tracker.db'
-        else:
-            _instance_dir = os.path.join(_BASE_DIR, 'instance')
-            os.makedirs(_instance_dir, exist_ok=True)
-            _db_path = os.path.join(_instance_dir, 'expense_tracker.db')
-        SQLALCHEMY_DATABASE_URI = f"sqlite:///{_db_path}"
-
+    # Database — PostgreSQL (Supabase) in production, SQLite locally
+    SQLALCHEMY_DATABASE_URI = _get_database_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Session & Cookie Configuration
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SECURE = bool(_IS_PRODUCTION)   # True on cloud HTTPS, False locally
-    SESSION_COOKIE_SAMESITE = 'Lax'                # Prevent CSRF while allowing normal navigation
+    SESSION_COOKIE_SAMESITE = 'Lax'
 
     # Keep users logged in for 30 days when "Remember Me" is checked
     REMEMBER_COOKIE_DURATION = timedelta(days=30)
     REMEMBER_COOKIE_HTTPONLY = True
     REMEMBER_COOKIE_SECURE = bool(_IS_PRODUCTION)
     REMEMBER_COOKIE_SAMESITE = 'Lax'
-    REMEMBER_COOKIE_NAME = 'fintrack_remember'      # Named cookie so browser keeps it reliably
+    REMEMBER_COOKIE_NAME = 'fintrack_remember'
 
     # Permanent session lifetime — 7 days even without Remember Me
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
