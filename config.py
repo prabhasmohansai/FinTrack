@@ -52,6 +52,7 @@ class Config:
     REMEMBER_COOKIE_HTTPONLY = True
     REMEMBER_COOKIE_SECURE = bool(_IS_PRODUCTION)
     REMEMBER_COOKIE_SAMESITE = 'Lax'
+    REMEMBER_COOKIE_NAME = 'fintrack_remember'      # Named cookie so browser keeps it reliably
 
-    # Permanent session lifetime (if user doesn't check Remember Me, session lasts 1 day)
-    PERMANENT_SESSION_LIFETIME = timedelta(days=1)
+    # Permanent session lifetime — 7 days even without Remember Me
+    PERMANENT_SESSION_LIFETIME = timedelta(days=7)
