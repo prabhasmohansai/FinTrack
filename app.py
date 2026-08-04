@@ -22,10 +22,14 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     csrf.init_app(app)
 
-    # Add SSL connect args for PostgreSQL / Supabase
+    # Add SSL connect args for PostgreSQL / Supabase (pg8000 driver)
     if not app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite'):
+        import ssl
+        ssl_context = ssl.create_default_context()
+        ssl_context.check_hostname = False
+        ssl_context.verify_mode = ssl.CERT_NONE
         app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
-            'connect_args': {'sslmode': 'require'},
+            'connect_args': {'ssl_context': ssl_context},
             'pool_pre_ping': True,   # Test connection before using from pool
             'pool_recycle': 300,     # Recycle connections every 5 minutes
         }
