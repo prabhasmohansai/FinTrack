@@ -96,7 +96,7 @@ class SavingsGoalForm(FlaskForm):
     """Form for creating or editing savings goals."""
     goal_name = StringField('Goal Name', validators=[DataRequired(), Length(max=100)])
     target_amount = DecimalField('Target Amount (₹)', validators=[DataRequired(), NumberRange(min=0.01, message="Target must be positive.")])
-    current_amount = DecimalField('Current Amount Saved (₹)', validators=[NumberRange(min=0.00, message="Saved amount cannot be negative.")], default=0.00)
+    current_amount = DecimalField('Current Amount Saved (₹)', validators=[DataRequired(), NumberRange(min=0.00, message="Saved amount cannot be negative.")], default=0.00)
     target_date = DateField('Target Date (Optional)', validators=[Optional()])
     submit = SubmitField('Save Goal')
 

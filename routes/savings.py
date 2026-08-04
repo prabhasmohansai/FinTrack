@@ -75,11 +75,18 @@ def edit(goal_id):
 
     if form.validate_on_submit():
         was_reached = goal_item.current_amount >= goal_item.target_amount
-        
+
         goal_item.goal_name = form.goal_name.data
         goal_item.target_amount = form.target_amount.data
-        goal_item.current_amount = form.current_amount.data
         goal_item.target_date = form.target_date.data
+
+        # Guard: never allow current_amount to be set lower than what's already saved
+        # This prevents accidental zeroing of savings progress
+        new_current = form.current_amount.data or 0
+        if new_current >= goal_item.current_amount:
+            goal_item.current_amount = new_current
+        # If user left it as 0 or below existing, keep the existing value
+
         db.session.commit()
 
         # Check if newly modified target values trigger milestone alert
@@ -92,7 +99,7 @@ def edit(goal_id):
             flash(msg, 'success')
         else:
             flash("Savings goal updated successfully!", "success")
-            
+
         return redirect(url_for('savings.index'))
 
     return render_template('savings/form.html', title='Edit Savings Goal', form=form, goal=goal_item)
